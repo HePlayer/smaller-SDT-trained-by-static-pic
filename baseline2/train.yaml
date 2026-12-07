@@ -1,0 +1,30 @@
+seed: 42
+output_dir: runs/training
+data:
+  root: ./data
+  manifest: runs/cache/manifest.json
+  raster_cache: runs/cache/raster_cache
+  image_size: 64
+  train_writers: 60
+  validation_writers: 4
+  characters: 1600
+  decode_workers: 8
+model:
+  use_flow: true
+  align_boxes: true
+training:
+  steps: 2200
+  batch_size: 64
+  lr: 0.00016
+  validate_every: 400
+  validation_batches: 4
+  topology_weight: 0.3
+  difference_weight: 0.8
+  writer_weight: 0.1
+  sharpen_targets: true
+  adversarial_weight: 0.025
+  adversarial_start: 250
+  warm_start: weights/training_start.pt
+  content_scorer: weights/training_recognizer.pt
+  content_weight: 0.11
+  junction_weight: 0.36

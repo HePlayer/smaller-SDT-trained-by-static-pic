@@ -1,0 +1,11 @@
+seed: 719
+catalog_budget: 64
+catalog_rank: 8
+catalog_strength: 1.0
+flow_writers: 120
+flow_characters: 24
+flow_steps: 850
+quality_pairs: 192
+author_steps: 1800
+author_pair_weight: 1.4
+author_scan_fraction: 0.65

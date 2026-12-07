@@ -1,0 +1,32 @@
+{
+    "reference":  "path/to/reference.jpg",
+    "characters":  [
+                       "且",
+                       "何",
+                       "叶",
+                       "吟",
+                       "听",
+                       "啸",
+                       "声",
+                       "妨",
+                       "打",
+                       "林",
+                       "穿",
+                       "莫",
+                       "行"
+                   ],
+    "checkpoint":  "weights/raster.pt",
+    "training_step":  2200,
+    "seed":  12,
+    "candidates":  1,
+    "steps":  24,
+    "reference_character":  null,
+    "calibration_steps":  0,
+    "pen_profile":  false,
+    "link_preference":  null,
+    "shared_left_part":  false,
+    "stroke_metrics":  [
+
+                       ],
+    "draft_start_noise":  null
+}

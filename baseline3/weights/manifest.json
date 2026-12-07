@@ -1,0 +1,49 @@
+{
+  "profile": "baseline3",
+  "parent": "infer_one_shot.yaml:corpus",
+  "parameters_and_coefficients": 4259175,
+  "artifacts": {
+    "checkpoint": {
+      "source": "outputs/sdt_64points/best.pt",
+      "snapshot": "weights/trajectory.pt",
+      "bytes": 46375883,
+      "sha256": "ad32dad8edda055bf1b536d08dd72e3589954833d624b74438853a6e913ad22a"
+    },
+    "authentic_guides": {
+      "source": "outputs/geometry_evaluation/authentic_forms/catalog.pt",
+      "snapshot": "weights/catalog.pt",
+      "bytes": 215610,
+      "sha256": "d167406076d27a8bad70733a848cd2dba2464c7eab144e334571289ce2b9e0b0"
+    },
+    "ink_flow": {
+      "source": "outputs/geometry_evaluation/sdt_paired_ink_flow/flow.pt",
+      "snapshot": "weights/ink_flow.pt",
+      "bytes": 146782,
+      "sha256": "5a140832f2e4b18bf0863fc1dedc51e8378f764d15d647186a7e068c5d452fe3"
+    },
+    "ink_quality_selector": {
+      "source": "outputs/geometry_evaluation/sdt_ink_style_selection/quality_selector.json",
+      "snapshot": "weights/ink_quality.json",
+      "bytes": 601,
+      "sha256": "c960518ee8455a591264dadf2b5f55f189936b2f9b6a46efcb120d56f0cd6410"
+    },
+    "register_to_draft": {
+      "source": "outputs/baseline2/latest.pt",
+      "snapshot": "weights/raster_prior.pt",
+      "bytes": 4438762,
+      "sha256": "24385a2f8567aa46c509665a3e249f53ac9e5f99353e95a6d8537f18e1bf47bc"
+    },
+    "writer_metric": {
+      "source": "outputs/geometry_evaluation/sdt_external_author_metric/paired.pt",
+      "snapshot": "weights/author_metric.pt",
+      "bytes": 1898262,
+      "sha256": "a6eefa0eee47bc08672d8a2883f73d2e1b4fcfd1e63912a12869685a5713da6a"
+    }
+  },
+  "python": "3.11.14 | packaged by Anaconda, Inc. | (main, Oct 21 2025, 18:30:03) [MSC v.1929 64 bit (AMD64)]",
+  "torch": "2.9.0+cu126",
+  "external_corpus": "data/ (external, not included)",
+  "previous_config_sha256": "a03afde3386669ff9f0402081d4168a5d1fd8a52072c8c62b67596dde15965df",
+  "previous_source_archive_sha256": "72ec39cd5fc73ffe15b57f064a02624c5bf24ed982d081f7ec9d30927d898160",
+  "config_sha256": "7e130d068ad85fd0fa5362651c1934181ad630173344f9fc0760ed51dcb83f2e"
+}

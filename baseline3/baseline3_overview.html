@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseline3 | 静态手写图像到 SDT 训练的完整示意图</title>
+<style>
+  :root{--navy:#142b45;--blue:#2463a6;--cyan:#148a9a;--ink:#24384e;--muted:#62748a;--line:#cbd5df;--paper:#f4f7fa;--panel:#fff;--orange:#bd6a20;--violet:#7653a6;--green:#318164}
+  *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;background:var(--paper);color:var(--ink);font-family:"Segoe UI","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;line-height:1.55}
+  header{background:linear-gradient(115deg,#102944,#1c4b73 70%,#236880);color:#fff;padding:42px max(24px,calc((100vw - 1480px)/2)) 36px}
+  .eyebrow{font:600 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.17em;text-transform:uppercase;color:#b9d6ea}.title{font-size:clamp(25px,3vw,42px);line-height:1.2;margin:12px 0 10px;font-weight:700}.subtitle{max-width:1040px;margin:0;color:#d9e7f2;font-size:16px}
+  .meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.tag{border:1px solid #ffffff40;border-radius:4px;padding:5px 10px;font-size:12px;color:#e7f1f7}
+  main{max-width:1540px;margin:0 auto;padding:26px 24px 64px}.notice{border-left:4px solid var(--orange);background:#fff8ef;padding:13px 16px;margin:0 0 20px;color:#62411e;font-size:14px}.section{background:var(--panel);border:1px solid #d9e1e9;border-radius:7px;margin:18px 0 24px;box-shadow:0 5px 22px #18314a0a;overflow:hidden}.section-head{padding:18px 22px 12px;border-bottom:1px solid #e5ebf0;display:flex;gap:18px;align-items:flex-start}.fig{font:700 12px/1.4 "Segoe UI",sans-serif;letter-spacing:.08em;color:var(--blue);white-space:nowrap;padding-top:4px}.section-head h2{font-size:20px;margin:0 0 4px;color:var(--navy)}.section-head p{margin:0;color:var(--muted);font-size:13px}.svg-wrap{overflow:auto;padding:12px 14px 18px}.diagram{display:block;width:100%;min-width:1120px;height:auto}.diagram text{font-family:"Segoe UI","Microsoft YaHei UI","Noto Sans CJK SC",sans-serif;fill:var(--ink)}.diagram .panel{fill:#fbfcfd;stroke:#cbd5df;stroke-width:1.5}.diagram .panel-title{font-size:19px;font-weight:700;fill:var(--navy)}.diagram .panel-sub{font-size:12px;fill:#60758a}.diagram .box{fill:#fff;stroke:#6b8299;stroke-width:1.4}.diagram .box-blue{fill:#eef5fc;stroke:#3476b7;stroke-width:1.6}.diagram .box-teal{fill:#edf8f7;stroke:#29908e;stroke-width:1.6}.diagram .box-orange{fill:#fff6eb;stroke:#c47b32;stroke-width:1.5}.diagram .box-violet{fill:#f5f0fa;stroke:#8567ad;stroke-width:1.5}.diagram .box-green{fill:#eff8f3;stroke:#4b9878;stroke-width:1.5}.diagram .head{font-size:14px;font-weight:700;fill:#173451}.diagram .small{font-size:11px;fill:#53697f}.diagram .tiny{font-size:10px;fill:#63778b}.diagram .number{font:bold 12px "Segoe UI",sans-serif;fill:#fff}.diagram .badge{fill:#2463a6}.diagram .flow{fill:none;stroke:#344f69;stroke-width:2;marker-end:url(#arrow)}.diagram .flow-blue{fill:none;stroke:#2463a6;stroke-width:2.2;marker-end:url(#arrowBlue)}.diagram .loss{fill:none;stroke:#b36a22;stroke-width:1.8;stroke-dasharray:7 5;marker-end:url(#arrowOrange)}.diagram .optional{fill:none;stroke:#7653a6;stroke-width:1.7;stroke-dasharray:3 5;marker-end:url(#arrowViolet)}.diagram .brace{fill:none;stroke:#8da0b2;stroke-width:1.1;stroke-dasharray:3 4}
+  .caption{padding:0 24px 18px;margin:0;color:#52667c;font-size:12px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}.card{border:1px solid #dce4eb;border-radius:6px;padding:18px 20px;background:#fff}.card h3{font-size:16px;margin:0 0 10px;color:var(--navy)}.card p{margin:7px 0;color:#53677c;font-size:13px}.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 0;padding:0;list-style:none;counter-reset:s}.steps li{position:relative;border:1px solid #e0e7ed;border-radius:4px;padding:9px 10px 9px 36px;font-size:12px;background:#fbfcfd}.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:10px;top:9px;width:18px;height:18px;border-radius:50%;background:#e6f0f8;color:#245d91;text-align:center;font:bold 11px/18px "Segoe UI",sans-serif}.math{font-family:"Cambria Math",Cambria,serif;color:#293e55}.losses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.loss{border:1px solid #e0e7ed;border-top:3px solid var(--blue);border-radius:4px;padding:12px;background:#fcfdfe}.loss h4{margin:0 0 5px;font-size:13px;color:#183c5e}.loss p{margin:0;font-size:12px;color:#586d82}.loss.orange{border-top-color:var(--orange)}.loss.violet{border-top-color:var(--violet)}.loss.green{border-top-color:var(--green)}.formula{background:#f3f6f9;border:1px solid #e1e7ed;padding:12px 15px;margin-top:12px;font-size:14px;overflow:auto}.columns{columns:2;column-gap:30px}.columns p{break-inside:avoid}.foot{font-size:12px;color:#687b8d;border-top:1px solid #d9e1e9;padding-top:14px;margin-top:22px}.legend{display:flex;flex-wrap:wrap;gap:18px;padding:0 22px 16px;font-size:12px;color:#52667b}.legend span{display:flex;align-items:center;gap:7px}.key{width:25px;height:0;border-top:2px solid #344f69}.key.dash{border-top-style:dashed;border-color:#b36a22}.key.dot{border-top-style:dotted;border-color:#7653a6}
+  @media(max-width:850px){main{padding:16px 12px 40px}.grid{grid-template-columns:1fr}.losses{grid-template-columns:1fr 1fr}.section-head{padding:14px}.columns{columns:1}}@media(max-width:520px){.losses,.steps{grid-template-columns:1fr}.section-head{display:block}.fig{margin-bottom:5px}header{padding:30px 18px}}
+  @media print{body{background:white}.section{box-shadow:none;break-inside:avoid}.svg-wrap{overflow:visible}.diagram{min-width:0}.section,.card{border-color:#aab6c1}header{background:#173b5c!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.notice{break-inside:avoid}main{max-width:none;padding:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">Baseline 3 · IEEE-style system overview</div>
+  <h1 class="title">静态手写图像到 SDT 条件轨迹生成</h1>
+  <p class="subtitle">完整展示离线伪笔迹标签构造、双分支条件编码、自回归 SDT 训练与损失监督。图中分开表示模型输入、监督标签和可选辅助目标，避免把静态图像处理误认为真实书写轨迹恢复。</p>
+  <div class="meta"><span class="tag">离线标签构造</span><span class="tag">≤64 几何点 / 字</span><span class="tag">Compact SDT</span><span class="tag">Teacher forcing + rollout</span><span class="tag">中文标注 · 单文件 HTML · 可打印为 PDF</span></div>
+</header>
+<main>
+  <div class="notice"><strong>解释边界：</strong>baseline3 的静态目标图经过二值化、骨架化、像素图遍历和弧长重采样，形成确定性的“伪轨迹”。它不是网格腐蚀，也没有逐笔印刷模板匹配；拓扑细节被算法遍历成路径，起笔方向与真实笔顺并不能从单张静态图中恢复。</div>
+
+  <section class="section" aria-labelledby="fig1-title">
+    <div class="section-head"><div class="fig">FIG. 1</div><div><h2 id="fig1-title">端到端训练流程：监督标签生成与 SDT 优化</h2><p>实线表示数据/前向流，橙色虚线表示损失监督，紫色点线表示可选辅助分支；编号给出主要数据流顺序。</p></div></div>
+    <div class="svg-wrap">
+      <svg class="diagram" viewBox="0 0 1600 1010" role="img" aria-labelledby="fig1-title fig1-desc">
+        <desc id="fig1-desc">左侧从作者目标手写静态图生成伪轨迹标签；右侧输入多张参考手写图和标准印刷字，经过风格编码、内容编码、SDT双解码器、自回归笔画头预测序列。训练损失和可选的图像重建、rollout恢复目标汇总在底部。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 Z" fill="#344f69"/></marker>
+          <marker id="arrowBlue" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 Z" fill="#2463a6"/></marker>
+          <marker id="arrowOrange" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 Z" fill="#b36a22"/></marker>
+          <marker id="arrowViolet" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0,0 L8,4.5 L0,9 Z" fill="#7653a6"/></marker>
+        </defs>
+        <!-- Label-construction lane -->
+        <rect class="panel" x="24" y="24" width="1552" height="365" rx="7"/>
+        <text class="panel-title" x="48" y="58">A. 目标静态手写图 → 伪轨迹标签（离线 / 缓存）</text>
+        <text class="panel-sub" x="48" y="80">监督来源是训练作者的目标字图像；此路径只构造 SDT 的序列标签，不作为内容图像编码器的输入。</text>
+        <!-- numbered stages -->
+        <g transform="translate(48 111)"><rect class="box" width="170" height="105" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">1</text><text class="head" x="37" y="22">目标手写图像</text><text class="small" x="14" y="48">作者 w 的目标字</text><text class="small" x="14" y="66">灰度扫描 / JPG</text><path d="M69 87 Q84 70 98 88 T127 87 M82 99 L82 76 M111 101 L125 78" fill="none" stroke="#24384e" stroke-width="3" stroke-linecap="round"/></g>
+        <path class="flow" d="M219 163 H244"/>
+        <g transform="translate(250 111)"><rect class="box-blue" width="175" height="105" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">2</text><text class="head" x="37" y="22">画布与墨迹掩码</text><text class="small" x="14" y="49">灰度 / 反色校正</text><text class="small" x="14" y="67">阈值 · 去小组件</text><text class="tiny" x="14" y="88">等比缩放至规范画布</text></g>
+        <path class="flow" d="M426 163 H451"/>
+        <g transform="translate(457 111)"><rect class="box-blue" width="175" height="105" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">3</text><text class="head" x="37" y="22">单像素中心线</text><text class="small" x="14" y="49">skeletonize 或</text><text class="small" x="14" y="67">medial axis</text><text class="tiny" x="14" y="88">原有墨迹宽度被压缩</text></g>
+        <path class="flow" d="M633 163 H658"/>
+        <g transform="translate(664 111)"><rect class="box-blue" width="190" height="105" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">4</text><text class="head" x="37" y="22">像素邻接图</text><text class="small" x="14" y="49">像素 = 顶点</text><text class="small" x="14" y="67">8 邻域 = 候选边</text><text class="tiny" x="14" y="88">抑制直角处对角三角边</text></g>
+        <path class="flow" d="M855 163 H880"/>
+        <g transform="translate(886 111)"><rect class="box-teal" width="205" height="105" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">5</text><text class="head" x="37" y="22">确定性边覆盖遍历</text><text class="small" x="14" y="49">每条图边尽量只走一次</text><text class="small" x="14" y="67">端点起步，分叉取较直方向</text><text class="tiny" x="14" y="88">路径顺序 ≠ 真实书写顺序</text></g>
+        <path class="flow" d="M1092 163 H1117"/>
+        <g transform="translate(1123 111)"><rect class="box-teal" width="190" height="105" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">6</text><text class="head" x="37" y="22">整字点预算采样</text><text class="small" x="14" y="49">弧长重采样 / 保端点</text><text class="small" x="14" y="67">闭环保留最少顶点</text><text class="tiny" x="14" y="88">共享预算 ≤ 64 点</text></g>
+        <path class="flow-blue" d="M1314 163 H1339"/>
+        <g transform="translate(1345 111)"><rect class="box-orange" width="205" height="105" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">7</text><text class="head" x="37" y="22">序列标签 y*</text><text class="small" x="14" y="49">[Δx, Δy, down, up, EOS]</text><text class="small" x="14" y="67">另存路径长度与半径</text><text class="tiny" x="14" y="88">编码结果进入磁盘缓存</text></g>
+        <path class="flow-blue" d="M1448 217 V268 H1118"/>
+        <text class="small" x="1160" y="258">作为目标轨迹序列监督</text>
+        <!-- pseudocode -->
+        <rect x="48" y="276" width="930" height="85" rx="5" fill="#f7f9fb" stroke="#d7e0e8"/>
+        <text class="head" x="64" y="299">算法摘要（与实现语义一致）</text>
+        <text class="small" x="64" y="320" style="font-family:Consolas,monospace">mask ← threshold(gray); center ← skeletonize(mask); G ← pixel_graph(center)</text>
+        <text class="small" x="64" y="339" style="font-family:Consolas,monospace">paths ← deterministic_edge_cover(G); paths ← resample(paths, whole_glyph_budget=64)</text>
+        <text class="small" x="64" y="356" style="font-family:Consolas,monospace">y* ← encode_relative_deltas_and_pen_states(paths) + EOS</text>
+        <rect class="box-orange" x="1000" y="276" width="550" height="85" rx="5"/>
+        <text class="head" x="1018" y="299">标签不确定性的来源</text>
+        <text class="small" x="1018" y="321">骨架分叉处的遍历和方向规则是几何约定；单张静态图没有</text>
+        <text class="small" x="1018" y="340">作者真实起笔、收笔、抬笔时机。故模型学习的是一致的伪序列。</text>
+
+        <!-- Model and training lane -->
+        <rect class="panel" x="24" y="412" width="1552" height="487" rx="7"/>
+        <text class="panel-title" x="48" y="447">B. Compact SDT：条件编码、自回归轨迹预测与训练监督</text>
+        <text class="panel-sub" x="48" y="469">batch 中每例包含同一作者的两组参考视图、标准字内容图、目标作者字的伪轨迹。模型只从组 0 进行轨迹生成；两组用于作者一致性对比。</text>
+        <!-- inputs -->
+        <g transform="translate(48 505)"><rect class="box" width="185" height="111" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">8</text><text class="head" x="38" y="22">风格参考图 S</text><text class="small" x="14" y="49">两组 × K 张手写参考</text><text class="small" x="14" y="68">原始灰度墨迹输入 CNN</text><text class="tiny" x="14" y="91">不对参考图骨架化</text></g>
+        <g transform="translate(48 655)"><rect class="box" width="185" height="111" rx="5"/><circle class="badge" cx="17" cy="17" r="12"/><text class="number" x="13.5" y="21">9</text><text class="head" x="38" y="22">标准字内容图 C</text><text class="small" x="14" y="49">目标汉字的印刷图</text><text class="small" x="14" y="68">灰度图像内容编码</text><text class="tiny" x="14" y="91">与风格分支分开</text></g>
+        <!-- style encoder -->
+        <path class="flow-blue" d="M234 560 H263"/>
+        <rect class="box-blue" x="270" y="504" width="218" height="116" rx="5"/>
+        <text class="head" x="286" y="529">风格编码器</text><text class="small" x="286" y="551">SmallCNN → 空间 tokens</text><text class="small" x="286" y="570">Transformer style encoder</text><text class="small" x="286" y="589">writer head / glyph head</text>
+        <path class="flow-blue" d="M489 546 H516"/><path class="flow-blue" d="M489 581 H516"/>
+        <rect class="box-teal" x="523" y="498" width="178" height="67" rx="5"/><text class="head" x="539" y="523">writer memory</text><text class="small" x="539" y="545">作者级身份 / 风格</text>
+        <rect class="box-teal" x="523" y="576" width="178" height="67" rx="5"/><text class="head" x="539" y="601">glyph memory</text><text class="small" x="539" y="623">局部字形风格特征</text>
+        <!-- content -->
+        <path class="flow-blue" d="M234 710 H263"/>
+        <rect class="box-blue" x="270" y="665" width="218" height="91" rx="5"/><text class="head" x="286" y="690">内容编码器</text><text class="small" x="286" y="712">SmallCNN + Transformer</text><text class="small" x="286" y="733">压成内容 query / context</text>
+        <!-- target seq / teacher forcing -->
+        <g transform="translate(270 793)"><rect class="box-orange" width="218" height="70" rx="5"/><text class="head" x="15" y="24">伪轨迹标签 y*</text><text class="small" x="15" y="46">teacher-forced prefix: y*₍&lt;t₎</text><text class="tiny" x="15" y="62">由 A 区离线生成并缓存</text></g>
+        <path class="loss" d="M488 828 H735 V754"/>
+        <!-- decoder -->
+        <path class="flow-blue" d="M489 710 H715 V579 H744"/>
+        <path class="flow-blue" d="M702 531 H744"/><path class="flow-blue" d="M702 609 H744"/>
+        <rect class="box-violet" x="751" y="510" width="200" height="62" rx="5"/><text class="head" x="768" y="535">Writer Transformer Decoder</text><text class="tiny" x="768" y="555">causal self-attn + writer cross-attn</text>
+        <path class="flow-blue" d="M852 573 V594"/>
+        <rect class="box-violet" x="751" y="601" width="200" height="62" rx="5"/><text class="head" x="768" y="626">Glyph Transformer Decoder</text><text class="tiny" x="768" y="646">causal self-attn + glyph cross-attn</text>
+        <path class="flow-blue" d="M489 704 H725 V636 H744"/>
+        <path class="flow-blue" d="M951 632 H980"/>
+        <rect class="box-blue" x="987" y="584" width="178" height="96" rx="5"/><text class="head" x="1004" y="609">Pen output head</text><text class="small" x="1004" y="631">2-D Gaussian mixture</text><text class="small" x="1004" y="650">down / up / EOS logits</text><text class="tiny" x="1004" y="668">(可选 absolute-start head)</text>
+        <path class="flow-blue" d="M1166 632 H1196"/>
+        <rect class="box-orange" x="1203" y="576" width="166" height="111" rx="5"/><text class="head" x="1219" y="601">预测 token ŷₜ</text><text class="small" x="1219" y="623">Δx, Δy + pen state</text><text class="small" x="1219" y="644">与真实下一点比较</text><text class="tiny" x="1219" y="667">训练并行；推理逐步反馈</text>
+        <path class="flow-blue" d="M1370 632 H1400 V715 H1179 V699"/>
+        <text class="small" x="1220" y="733">推理：ŷₜ 回灌成为下一步历史</text>
+        <!-- contrastive branches -->
+        <path class="optional" d="M378 504 V481 H573 V489"/><path class="optional" d="M430 504 V480 H653 V567"/>
+        <rect class="box-violet" x="523" y="683" width="178" height="74" rx="5"/><text class="head" x="539" y="708">两种对比视图</text><text class="small" x="539" y="730">Writer NCE · Glyph NCE</text><text class="tiny" x="539" y="748">作者正对 / 局部 patch 正对</text>
+        <path class="optional" d="M612 643 V677"/>
+        <!-- losses -->
+        <rect class="box-orange" x="1400" y="510" width="150" height="77" rx="5"/><text class="head" x="1416" y="535">轨迹监督</text><text class="small" x="1416" y="556">位移 GMM NLL</text><text class="small" x="1416" y="575">pen-state CE</text>
+        <path class="loss" d="M1369 607 H1392"/>
+        <rect class="box-violet" x="1400" y="609" width="150" height="78" rx="5"/><text class="head" x="1416" y="634">表征约束</text><text class="small" x="1416" y="655">Writer NCE</text><text class="small" x="1416" y="674">Glyph NCE</text>
+        <path class="optional" d="M701 720 H1386 V648 H1392"/>
+        <!-- bottom training notes -->
+        <rect x="48" y="875" width="1502" height="1" fill="#d5dee7"/>
+        <text class="small" x="50" y="891">预训练：内容编码器做标准字分类 → 联合训练：teacher forcing 的序列损失 + 作者/字形对比损失 → 可选 rollout 窗口恢复与软栅格重建 → 每 epoch 存 latest/best，并定期自由 rollout 验证与固定 demo。</text>
+      </svg>
+    </div>
+    <div class="legend"><span><i class="key"></i>图像 / token 前向流</span><span><i class="key dash"></i>主监督 / 重建监督</span><span><i class="key dot"></i>可选表征与 rollout 分支</span></div>
+    <p class="caption">注：为了可读性，损失分支在图中汇总表示。实际实现中，作者对比损失来自两组同作者参考图；字形对比损失对参考字的空间 patch 构造两种视图。重建支路依配置打开，并非所有配置都启用。</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="fig">FIG. 2</div><div><h2>伪轨迹标签的具体编码与其局限</h2><p>轨迹状态的约定决定了模型如何学习路径内部移动、路径间抬笔跳转和终止。</p></div></div>
+    <div style="padding:18px 22px 22px" class="grid">
+      <div class="card"><h3>一条路径如何展开为 token 序列</h3>
+        <svg viewBox="0 0 720 190" style="width:100%;height:auto" role="img" aria-label="轨迹点及其落笔抬笔状态示意">
+          <defs><marker id="arrMini" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#2463a6"/></marker><marker id="arrGap" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8Z" fill="#bd6a20"/></marker></defs>
+          <path d="M75 102 Q130 35 195 78 T330 73" fill="none" stroke="#2463a6" stroke-width="5" stroke-linecap="round"/>
+          <path d="M330 73 Q395 115 455 97" fill="none" stroke="#bd6a20" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#arrGap)"/>
+          <path d="M475 88 Q530 35 590 65 T655 117" fill="none" stroke="#2463a6" stroke-width="5" stroke-linecap="round"/>
+          <g fill="#fff" stroke="#173b5c" stroke-width="2"><circle cx="75" cy="102" r="6"/><circle cx="145" cy="58" r="6"/><circle cx="215" cy="79" r="6"/><circle cx="285" cy="70" r="6"/><circle cx="330" cy="73" r="6"/><circle cx="455" cy="97" r="6"/><circle cx="520" cy="54" r="6"/><circle cx="590" cy="65" r="6"/><circle cx="655" cy="117" r="6"/></g>
+          <text x="52" y="140" font-size="13" fill="#24384e">path 1</text><text x="520" y="140" font-size="13" fill="#24384e">path 2</text><text x="340" y="49" font-size="12" fill="#a65b1e">up 状态：坐标跳转，但不画连接线</text>
+          <text x="50" y="176" font-size="12" fill="#53697f">path 内部 token: down=1</text><text x="282" y="176" font-size="12" fill="#53697f">每条路径末点: up=1</text><text x="515" y="176" font-size="12" fill="#53697f">全序列末尾另加 EOS</text>
+        </svg>
+      </div>
+      <div class="card"><h3>离线编码步骤</h3><ol class="steps"><li>图像灰度化、必要时反色，并按固定策略阈值分割墨迹。</li><li>清除小连通组件，再等比例放入统一画布。</li><li>骨架化；将中心线像素建成抑制角点伪边的 8 邻接图。</li><li>确定性遍历覆盖所有图边；分叉处沿最直方向延续。</li><li>按全字共享点预算弧长采样；超出时按配置走可审计简化或报错。</li><li>坐标转为归一化相对位移，路径边界写入 up，末尾写 EOS。</li></ol></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="fig">FIG. 3</div><div><h2>损失函数、训练稳定性与验证闭环</h2><p>点位和状态损失学习伪轨迹标签；表征损失解耦作者/局部字形信息；可选重建把轨迹与目标墨迹图联系起来。</p></div></div>
+    <div style="padding:18px 22px 22px">
+      <div class="losses">
+        <div class="loss"><h4>1 · 位移混合密度 NLL</h4><p>目标下一步 (Δx, Δy) 由二维高斯混合分布建模，最大化真实位移的似然，表达多种可能走向。</p></div>
+        <div class="loss"><h4>2 · Pen-state cross entropy</h4><p>监督三类状态：继续绘制 down、抬笔 up、序列结束 EOS。按配置可加类别权重。</p></div>
+        <div class="loss violet"><h4>3 · Writer NCE</h4><p>两组同一作者的参考视图为正样本；不同作者表征相互区分，学习作者级风格。</p></div>
+        <div class="loss violet"><h4>4 · Glyph NCE</h4><p>从参考字空间 token 的不同 patch 构造两视图，鼓励局部字形风格表征一致。</p></div>
+        <div class="loss orange"><h4>5 · 起点回归（可选）</h4><p>对路径起点增加 Smooth L1 位移约束；路径内点权重较低，直接辅助笔段起点定位。</p></div>
+        <div class="loss green"><h4>6 · 软栅格重建（可选）</h4><p>把预测轨迹软渲染成墨迹，与目标二值墨迹做重建比较；可监督完整序列或 rollout 修复窗口。</p></div>
+      </div>
+      <div class="formula"><strong>联合目标（按配置启用各项）：</strong><br><span class="math">L = L<sub>move-NLL</sub> + λ<sub>state</sub>L<sub>state-CE</sub> + λ<sub>w</sub>L<sub>writer-NCE</sub> + λ<sub>g</sub>L<sub>glyph-NCE</sub> + λ<sub>start</sub>L<sub>start-reg</sub> + λ<sub>rec</sub>L<sub>raster-rec</sub></span></div>
+      <div class="grid" style="margin-top:14px">
+        <div class="card"><h3>优化与数值保护</h3><div class="columns"><p>内容预训练阶段：标准字内容编码器做字类分类，达到准确率目标后进入联合训练。</p><p>联合阶段：teacher forcing 输入真实前缀；支持 AMP，检测到非有限损失/梯度时可回退 FP32，再做梯度裁剪。</p><p>Rollout 训练：随机选择短窗口，以模型预测替换历史片段，再接回目标后缀，训练模型从自身误差中恢复。</p><p>checkpoint：维护 latest 与 best；固定间隔保存训练 demo，可选按自由生成的验证指标挑选 best。</p></div></div>
+        <div class="card"><h3>baseline3 训练与推理阶段的边界</h3><p><strong>SDT 本体训练</strong>：在 baseline1 的 SDT 训练代码中执行，监督标签由目标手写图编码器提供。</p><p><strong>baseline3 根目录 train.py</strong>：拟合/更新候选手写字目录、墨迹形变、形变质量选择器和作者度量等发布资产；它不等于重新训练 SDT 主干。</p><p><strong>baseline3 推理</strong>：从一张参考图提取作者风格，用印刷字提供目标内容；候选手写 guide、草稿配准、writer displacement 和 ink flow 都属于后续可选引导或校正。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div class="fig">READING GUIDE</div><div><h2>读图时最重要的三个判断</h2><p>这张图把实际实现与尚未实现的研究想法分开。</p></div></div>
+    <div style="padding:18px 22px 22px" class="grid">
+      <div class="card"><h3>模型确实学习了什么</h3><p>在统一伪轨迹标注下，学习由印刷字内容、作者参考风格、局部字形特征和历史 token 共同决定的下一点位移与笔状态。</p></div>
+      <div class="card"><h3>伪轨迹仍然没有回答什么</h3><p>中心线图的边覆盖与转向规则不等于汉字书写笔画分解。连笔语义、交叉处分笔、真实笔顺和起笔端仍需更可靠的静态结构推断或轨迹数据监督。</p></div>
+    </div>
+  </section>
+  <div class="foot">基于仓库当前 Baseline3 源码整理：geometry/skeleton.py、data/dataset.py、models/sdt.py、training/sdt.py、training/sdt_losses.py 与 inference/decoder.py。示意图用于说明模块关系，不代表所有可选配置会同时启用。可用浏览器打印功能导出 PDF。</div>
+</main>
+</body>
+</html>

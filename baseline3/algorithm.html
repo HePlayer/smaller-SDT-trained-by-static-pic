@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseline3 · 手写引导与草稿配准</title>
+<style>:root{font-family:"Instrument Sans","Microsoft YaHei",system-ui,sans-serif;color:#182333;background:#f3f5f7;line-height:1.65;--line:#d8e0e6;--paper:#fff;--soft:#edf4f6}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header{color:#fff;background:#15283a;padding:clamp(2.2rem,7vw,6rem) 1.25rem 3rem;border-top:.5rem solid var(--accent)}
+.wrap{max-width:1130px;margin:auto}.return{display:inline-block;color:#cfe3ef;font-size:1rem}h1{font-size:clamp(2rem,6vw,4.2rem);letter-spacing:-.02em;margin:.65rem 0 .2rem;line-height:1.15}header p{max-width:710px;color:#e1eef6;font-size:1.07rem;margin:1rem 0 0;overflow-wrap:anywhere}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:.2rem .9rem;padding:.55rem 1.25rem}nav a{font-weight:680;padding:.45rem .35rem;text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:var(--accent)}
+main{padding:0 1.25rem 3rem}section{padding-top:2.1rem;scroll-margin-top:1rem}h2{font-size:1.65rem;margin:0 0 .4rem;line-height:1.3}h3{font-size:1.12rem;margin:0 0 .3rem}p{margin:.45rem 0 1rem;color:#364658}.panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(.9rem,2vw,1.35rem);margin:1rem 0}
+.path{display:flex;gap:.45rem;align-items:stretch}.node{display:flex;flex-direction:column;justify-content:center;flex:1 1 0;min-width:0;background:var(--soft);border:1px solid #c9d9e1;border-radius:9px;padding:.65rem .7rem;overflow-wrap:anywhere}.node strong{display:block;line-height:1.3}.node small{display:block;font-size:.84rem;line-height:1.45;color:#354859;margin-top:.28rem}.arrow{align-self:center;color:var(--accent);font-size:1.2rem;font-weight:800}.lanes{display:grid;gap:.7rem}.lane{display:grid;grid-template-columns:minmax(105px, .7fr) 5fr;align-items:center;gap:.65rem}.lane>span{font-weight:700;color:var(--accent)}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.card-grid .panel{margin:0}.equation{display:block;margin:0 0 .75rem;border-left:.23rem solid var(--accent);background:var(--soft);padding:.85rem;border-radius:0 9px 9px 0;overflow-wrap:anywhere;font:600 .98rem/1.75 Consolas,"Microsoft YaHei",monospace}.source{color:#3a5369;font-size:.87rem}
+footer{border-top:1px solid var(--line);padding:1.3rem;color:#3a5369}footer p{margin:0}
+@media(max-width:790px){.path{flex-direction:column}.arrow{transform:rotate(90deg);line-height:1}.lane{grid-template-columns:1fr;gap:.25rem}.card-grid{grid-template-columns:1fr}nav .wrap{gap:.3rem .65rem} section{padding-top:1.65rem}}
+@media print{header{background:#fff;color:#111;padding:.5rem 0 1rem}header p,.return{color:#333}nav{display:none}section .panel{break-inside:avoid}body{background:#fff}}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.75rem;margin:1rem 0}.media-grid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.media-grid img{width:100%;display:block;aspect-ratio:1;object-fit:contain}.media-grid figcaption{padding:.65rem;font-size:.92rem}.media-grid small{display:block;color:#445767}.media-code{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#162c3c;color:#e4f3f8;border-radius:9px;padding:1rem;font:.92rem/1.55 Consolas,monospace}
+:root{--accent:#5751a3}.private-placeholder{aspect-ratio:1;display:grid;place-items:center;background:#f1f4f6;color:#53677c;font-size:.9rem;text-align:center;padding:1rem;border:1px dashed #aebbc7}</style>
+</head>
+<body>
+<header><div class="wrap"><a class="return" href="README.md">Baseline3 README</a>
+<h1>手写引导与草稿配准</h1><p>把真实手写底稿、轻量 SDT 与 Baseline2 草稿组合成一条单参考推理链。发布配置共 4.26M 参数及目录系数。</p></div></header>
+<nav aria-label="章节"><div class="wrap"><a href="#flow">算法流程</a><a href="#trajectory">静态图转笔迹</a><a href="#graph">计算图</a><a href="#training">训练方法</a><a href="#loss">损失函数</a></div></nav>
+<main class="wrap">
+<section id="flow"><h2>算法流程</h2><p>从推理输入到生成文件的执行顺序。</p><div class="panel"><div class="path"><div class="node"><strong>输入</strong><small>参考手写字、已知参考字标签、目标印刷字</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>选择手写底稿</strong><small>目录内按作者特征排序；目录外按需选取代表形态</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>引导 SDT</strong><small>生成最多 64 个轨迹点并重采样原墨迹</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>修正与输出</strong><small>草稿配准、笔宽、作者局部位移 → PNG 与 NPZ</small></div></div></div></section>
+<section id="trajectory">
+  <h2>Baseline3 怎样用静态底稿生成轨迹</h2>
+  <p>此流程以单张手写参考条件生成目标字。静态底稿可提供布局和连写形态；为保护作者数据，仓库不发布原扫描及其派生轨迹图片。</p>
+  <div class="media-grid">
+    <figure><div class="private-placeholder">私有扫描底稿未公开</div><figcaption><strong>1. 手写底稿</strong><small>静态墨迹提供结构与可见连写。</small></figcaption></figure>
+    <figure><div class="private-placeholder">扫描派生锚点图不公开</div><figcaption><strong>2. 规划锚点</strong><small>提取笔段并变换布局，每段从带序号的点开始。</small></figcaption></figure>
+    <figure><div class="private-placeholder">扫描派生轨迹图不公开</div><figcaption><strong>3. 引导解码</strong><small>SDT 在空间锚点附近预测位移与笔状态。</small></figcaption></figure>
+    <figure><div class="private-placeholder">参考条件草稿图不公开</div><figcaption><strong>4. 栅格草稿</strong><small>预测目标字的空间形状，用于配准。</small></figcaption></figure>
+    <figure><img src="demo/generated/53F6.png" alt="最终的 Baseline3 成稿叶"><figcaption><strong>5. 最终 PNG</strong><small>配准后保留底稿的墨迹边缘和粗细。</small></figcaption></figure>
+  </div>
+  <div class="panel">
+    <h3>伪代码</h3>
+    <pre class="media-code"><code>donor = select_handwritten_form(reference, reference_label, target_code)
+anchors, states = encode_and_place(donor, reference, max_points=64)
+position, sequence = (0, 0), []
+for anchor, state in each_geometric_step(anchors, states):
+    mixture = SDT(reference, target_print, sequence)
+    goal = anchor - position
+    delta = best_conditional_component(mixture, goal, tolerance)
+    sequence.append([delta, state])
+    position += delta
+append EOS
+
+ink = render_donor_ink(donor, anchors, sequence)
+draft = Baseline2(reference, target_print)
+ink, sequence = register_together(ink, sequence, draft)</code></pre>
+  </div>
+  <p>为每一步计算「锚点减去当前位置」的候选位移，并把它作为带容差的观测对 GMM 分量重打分。引导序列提供落笔和抬笔状态。二维草稿用于后续局部位置修正，原始墨迹帮助保留仅靠 64 点难以表达的细节。</p>
+  <p class="source"><a href="../baseline1/algorithm.html#trajectory">查看底层静态编码动画和视频</a> · <a href="src/handwrittenstyletransfer/inference/decoder.py">引导解码实现</a></p>
+</section>
+<section id="graph"><h2>计算图</h2><p>各行按数据流从左到右排列。风格和内容的汇合位置在节点内标明。</p>
+<div class="panel lanes"><div class="lane"><span>候选</span><div class="path"><div class="node"><strong>参考灰度 + 目标标签</strong><small>仅使用推理时可用图像</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>冻结 SDT + 字形描述</strong><small>中心化核回归得到作者坐标</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>候选形状代价</strong><small>选中一份训练作者底稿</small></div></div></div>
+<div class="lane"><span>墨迹</span><div class="path"><div class="node"><strong>手写底稿 + SDT 轨迹</strong><small>保留笔段与笔宽信息</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>成对墨迹形变与渲染选择</strong><small>同字参考残差用于生成局部位移</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>清晰笔迹</strong><small>保持有限点轨迹</small></div></div></div>
+<div class="lane"><span>配准</span><div class="path"><div class="node"><strong>Baseline2：参考 + 目标印刷字</strong><small>独立预测二维草稿</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>横纵分位数对齐 + 局部配准</strong><small>对成稿和轨迹应用同一空间映射</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>参考笔宽与作者局部修正</strong><small>PNG 和 NPZ</small></div></div></div></div></section>
+<section id="training"><h2>训练方法</h2><p>Baseline3 按阶段拟合。草稿配准和局部核岭修正发生在推理时；它们不通过端到端梯度更新 SDT。训练入口把新资产打包到单独的候选目录。冻结发布权重保存在 weights/。</p><div class="panel"><div class="path"><div class="node"><strong>复用两份底座</strong><small>轻量 SDT 与 Baseline2 栅格模型</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>拟合作者目录</strong><small>同字形状距离、代表样本与跨字作者子空间</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>训练墨迹形变</strong><small>目标真迹监督，比较正常与交换作者的配对</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>拟合质量选择</strong><small>从另留出的训练作者估计渲染候选收益</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>训练作者编码器</strong><small>同字配对、分类、对比及扫描增广</small></div></div></div></section>
+<section id="loss"><h2>损失函数</h2><div class="card-grid"><article class="panel"><h3>候选目录与局部作者修正</h3><code class="equation">score = prior + strength · writer_coordinates × contrast</code><p>用形状距离选 medoids，通过中心化核岭回归估计候选代价。末级作者修正用配对训练图估计墨迹重心偏移。</p></article>
+<article class="panel"><h3>成对墨迹形变</h3><code class="equation">L_flow = L_SDF + .045 L_swap + .025 L_smooth + .012 mean(flow²)</code><p>带权 Smooth L1 比较变形后的截断距离场和真迹。交换配对项为 softplus((正确代价 − 交换代价)/.055)。平滑项是相邻位移差的绝对均值。</p></article>
+<article class="panel"><h3>作者编码器</h3><code class="equation">L_author = CE(writer) + .45 AuthorNCE + 1.40 L_pair</code><p>对同作者异字做对比，训练判别两位作者的正确和交换组合。扫描增广改变笔画边缘和浓淡。</p></article>
+<article class="panel"><h3>渲染质量回归</h3><code class="equation">β = argmin ‖Xβ − Δcost‖² + .24 n ‖β‖²</code><p>预测变体相对 cubic 渲染的收益。独立训练入口用留出作者的真实手写图校准，代理代价结合形状、反差及笔宽。未重新拟合的发布版本继续使用冻结的质量资产。</p></article></div></section>
+</main>
+<footer><div class="wrap"><p class="source"><a href="src/handwrittenstyletransfer/training/catalog.py">候选目录训练</a> · <a href="src/handwrittenstyletransfer/training/flow.py">成对形变与质量训练</a> · <a href="src/handwrittenstyletransfer/training/author.py">作者训练</a> · <a href="train.py">训练入口</a></p></div></footer>
+</body>
+</html>

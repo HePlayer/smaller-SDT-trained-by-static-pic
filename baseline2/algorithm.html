@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseline2 · 栅格墨迹生成</title>
+<style>:root{font-family:"Instrument Sans","Microsoft YaHei",system-ui,sans-serif;color:#182333;background:#f3f5f7;line-height:1.65;--line:#d8e0e6;--paper:#fff;--soft:#edf4f6}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header{color:#fff;background:#15283a;padding:clamp(2.2rem,7vw,6rem) 1.25rem 3rem;border-top:.5rem solid var(--accent)}
+.wrap{max-width:1130px;margin:auto}.return{display:inline-block;color:#cfe3ef;font-size:1rem}h1{font-size:clamp(2rem,6vw,4.2rem);letter-spacing:-.02em;margin:.65rem 0 .2rem;line-height:1.15}header p{max-width:710px;color:#e1eef6;font-size:1.07rem;margin:1rem 0 0;overflow-wrap:anywhere}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:.2rem .9rem;padding:.55rem 1.25rem}nav a{font-weight:680;padding:.45rem .35rem;text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:var(--accent)}
+main{padding:0 1.25rem 3rem}section{padding-top:2.1rem;scroll-margin-top:1rem}h2{font-size:1.65rem;margin:0 0 .4rem;line-height:1.3}h3{font-size:1.12rem;margin:0 0 .3rem}p{margin:.45rem 0 1rem;color:#364658}.panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(.9rem,2vw,1.35rem);margin:1rem 0}
+.path{display:flex;gap:.45rem;align-items:stretch}.node{display:flex;flex-direction:column;justify-content:center;flex:1 1 0;min-width:0;background:var(--soft);border:1px solid #c9d9e1;border-radius:9px;padding:.65rem .7rem;overflow-wrap:anywhere}.node strong{display:block;line-height:1.3}.node small{display:block;font-size:.84rem;line-height:1.45;color:#354859;margin-top:.28rem}.arrow{align-self:center;color:var(--accent);font-size:1.2rem;font-weight:800}.lanes{display:grid;gap:.7rem}.lane{display:grid;grid-template-columns:minmax(105px, .7fr) 5fr;align-items:center;gap:.65rem}.lane>span{font-weight:700;color:var(--accent)}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.card-grid .panel{margin:0}.equation{display:block;margin:0 0 .75rem;border-left:.23rem solid var(--accent);background:var(--soft);padding:.85rem;border-radius:0 9px 9px 0;overflow-wrap:anywhere;font:600 .98rem/1.75 Consolas,"Microsoft YaHei",monospace}.source{color:#3a5369;font-size:.87rem}
+footer{border-top:1px solid var(--line);padding:1.3rem;color:#3a5369}footer p{margin:0}
+@media(max-width:790px){.path{flex-direction:column}.arrow{transform:rotate(90deg);line-height:1}.lane{grid-template-columns:1fr;gap:.25rem}.card-grid{grid-template-columns:1fr}nav .wrap{gap:.3rem .65rem} section{padding-top:1.65rem}}
+@media print{header{background:#fff;color:#111;padding:.5rem 0 1rem}header p,.return{color:#333}nav{display:none}section .panel{break-inside:avoid}body{background:#fff}}
+.media-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:.75rem;margin:1rem 0}.media-grid figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden}.media-grid img{width:100%;display:block;aspect-ratio:1;object-fit:contain}.media-grid figcaption{padding:.65rem;font-size:.92rem}.media-grid small{display:block;color:#445767}.media-code{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;background:#162c3c;color:#e4f3f8;border-radius:9px;padding:1rem;font:.92rem/1.55 Consolas,monospace}
+:root{--accent:#80551d}</style>
+</head>
+<body>
+<header><div class="wrap"><a class="return" href="README.md">Baseline2 README</a>
+<h1>栅格墨迹生成</h1><p>以同作者异字配对直接学习二维墨迹。目标印刷图提供结构，参考手写字提供布局与笔形。</p></div></header>
+<nav aria-label="章节"><div class="wrap"><a href="#flow">算法流程</a><a href="#trajectory">静态图与笔迹</a><a href="#graph">计算图</a><a href="#training">训练方法</a><a href="#loss">损失函数</a></div></nav>
+<main class="wrap">
+<section id="flow"><h2>算法流程</h2><p>从推理输入到生成文件的执行顺序。</p><div class="panel"><div class="path"><div class="node"><strong>输入</strong><small>参考手写字和目标印刷字</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>布局归一化</strong><small>对齐字形的墨量包围盒</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>条件生成</strong><small>预测局部位移、模板与墨迹</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>回到画布</strong><small>把预测墨迹放回估计位置并导出 PNG</small></div></div></div></section>
+<section id="trajectory">
+  <h2>静态输入在这一版怎么使用</h2>
+  <p>Baseline2 并行预测整张墨迹图，输出没有时间轴、笔段或抬笔标记。下面用「徐」作为唯一参考生成「叶」。</p>
+  <div class="media-grid">
+    <figure><div class="reference-placeholder" role="img" aria-label="用户提供的一张参考手写字">单张手写参考图</div><figcaption><strong>用户提供的一张作者参考字</strong></figcaption></figure>
+    <figure><img src="demo/printed/char_53F6.jpg" alt="目标叶的印刷字形"><figcaption><strong>目标印刷字「叶」</strong></figcaption></figure>
+    <figure><img src="demo/generated/53F6.png" alt="Baseline2 生成的叶的栅格墨迹"><figcaption><strong>Baseline2 的 PNG</strong></figcaption></figure>
+  </div>
+  <p>这份 PNG 在 Baseline3 中作为空间配准的草稿。Baseline3 输出的笔段顺序来自手写引导的路径规划。对照 Baseline1 可查看从原始墨迹到动态序列的逐步演示。</p>
+  <p class="source"><a href="../baseline1/algorithm.html#trajectory">静态编码、逐点动画与短视频</a> · <a href="../baseline3/algorithm.html#trajectory">手写引导与草稿的分工</a></p>
+</section>
+<section id="graph"><h2>计算图</h2><p>各行按数据流从左到右排列。风格和内容的汇合位置在节点内标明。</p>
+<div class="panel lanes"><div class="lane"><span>风格</span><div class="path"><div class="node"><strong>参考图</strong><small>64×64 灰度</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>参考编码器</strong><small>96 维风格向量</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>风格调制</strong><small>传给内容侧与墨迹解码器</small></div></div></div>
+<div class="lane"><span>形状</span><div class="path"><div class="node"><strong>目标印刷字</strong><small>标准墨迹图</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>多尺度编码 / 解码</strong><small>跳接连接细节</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>位移场 + 墨迹头</strong><small>变形模板与残余墨迹</small></div></div></div>
+<div class="lane"><span>布局</span><div class="path"><div class="node"><strong>深层内容 + 风格</strong><small>拼接特征</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>包围盒回归</strong><small>预测中心和宽高</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>放回画布</strong><small>按预测盒投影灰度墨迹</small></div></div></div></div></section>
+<section id="training"><h2>训练方法</h2><p>发行权重是从栅格初始权重微调 2,200 步得到。内容识字器用于训练时限制字形。判别器从第 250 步开始启用。本版输出灰度图，不提供轨迹。</p><div class="panel"><div class="path"><div class="node"><strong>组内配对</strong><small>相邻两例共享目标字，作者不同</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>参考与真迹</strong><small>每位作者用另一个手写字作参考</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>归一化监督</strong><small>真迹对齐到自身墨迹盒，盒参数单独监督</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>联合训练</strong><small>墨迹、形状、作者、识字与对抗项</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>按作者验证</strong><small>对照真实与交换参考下的损失</small></div></div></div></section>
+<section id="loss"><h2>损失函数</h2><div class="card-grid"><article class="panel"><h3>墨迹重建与局部拓扑</h3><code class="equation">L_ink = BCE_fg + 0.70 Dice + 0.30 L_topology + 0.80 L_pair</code><p>BCE 的逐像素权重为 1 + 4Y。拓扑项用生成和真迹的软中心线测量覆盖。作者差异项在两个平均池化尺度上对齐同字作者间的墨迹差。</p></article>
+<article class="panel"><h3>布局与作者</h3><code class="equation">L_layout = 3 SmoothL1(box̂, box) + 0.10 CE(writer)</code><p>盒坐标用真实墨迹范围监督。作者分类头从参考风格预测训练作者标签。</p></article>
+<article class="panel"><h3>交汇与识字</h3><code class="equation">L_aux = 0.36 L_junction + 0.11 CE(glyph)</code><p>形状交汇处单独约束。冻结识字器只对覆盖的目标类别计分。</p></article>
+<article class="panel"><h3>对抗细节</h3><code class="equation">L_G = −0.025 mean D(C, Ŷ) + 0.15 feature L1</code><p>从第 250 步开始加入。判别器用真实分数和生成分数的 hinge loss，特征匹配使用其各中间层。</p></article></div></section>
+</main>
+<footer><div class="wrap"><p class="source"><a href="src/handwrittenstyletransfer/models/raster.py">栅格模型与损失</a> · <a href="src/handwrittenstyletransfer/training/raster.py">训练循环</a> · <a href="src/handwrittenstyletransfer/data/episodes.py">配对采样</a> · <a href="train.py">训练入口</a></p></div></footer>
+</body>
+</html>

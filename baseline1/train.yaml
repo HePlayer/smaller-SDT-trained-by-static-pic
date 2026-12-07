@@ -1,0 +1,114 @@
+seed: 42
+output_dir: runs/training
+data:
+  root: ./data
+  manifest: runs/cache/manifest.json
+  trajectory_cache: runs/cache/trajectory_cache
+  image_size: 64
+  train_writer_limit: 60
+  test_writer_limit: 10
+  num_workers: 4
+  pin_memory: true
+  contrast_jitter: 0.15
+  noise_std: 0.005
+encoding:
+  method: skeletonize
+  junction_policy: straightest
+  canvas_size: 128
+  threshold: otsu
+  threshold_value: 200
+  min_component_area: 2
+  spacing: 2.0
+  max_points: 64
+  max_seq_len: 65
+  overflow_policy: simplify
+  cleanup_hole_area: 4
+  cleanup_spur_radius_ratio: 1.5
+  crop_to_ink: false
+  padding: 8
+model:
+  cnn_channels:
+  - 24
+  - 48
+  - 96
+  - 128
+  d_model: 128
+  nhead: 4
+  dim_feedforward: 256
+  encoder_layers: 2
+  head_layers: 1
+  writer_decoder_layers: 2
+  glyph_decoder_layers: 2
+  dropout: 0.1
+  num_mixtures: 20
+  projection_hidden: 256
+  projection_dim: 64
+  point_hidden: 64
+  num_style_refs: 1
+  patch_ratio: 0.25
+  foreground_patches: true
+  max_parameters: 5000000
+loss:
+  pen_state_weight: 2.0
+  writer_nce_weight: 1.0
+  glyph_nce_weight: 1.0
+  temperature: 0.07
+training:
+  device: auto
+  cpu_threads: 4
+  epochs: 100
+  batch_size: 32
+  steps_per_epoch: 1000
+  optimizer: adam
+  learning_rate: 0.0002
+  weight_decay: 0.0
+  warmup_steps: 500
+  scheduler: constant
+  min_lr_ratio: 0.1
+  grad_clip: 5.0
+  amp: true
+  amp_dtype: auto
+  amp_init_scale: 1024.0
+  amp_fallback_to_fp32: true
+  content_pretrain_epochs: 10
+  content_pretrain_batch_size: 128
+  content_pretrain_steps_per_epoch: 300
+  content_pretrain_learning_rate: 0.001
+  content_pretrain_target_accuracy: 0.9
+  content_pretrain_cache_images: true
+  content_pretrain_resume: true
+  checkpoint_every: 5
+  log_every: 20
+demo:
+  every_epochs: 5
+  mode: mean
+  temperature: 0.7
+  min_steps: 8
+  max_steps: 65
+  render_size: 128
+  line_width: 2
+  items:
+  - split: train
+    writer: 1001-f
+    character: 中
+    reference: 我
+  - split: train
+    writer: 1001-f
+    character: 国
+    reference: 我
+  - split: train
+    writer: 1001-f
+    character: 林
+    reference: 我
+  - split: test
+    writer: 1241-f
+    character: 永
+    reference: 我
+  - split: test
+    writer: 1241-f
+    character: 谢
+    reference: 我
+  - split: test
+    writer: 1241-f
+    character: 穿
+    reference: 我

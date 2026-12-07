@@ -1,0 +1,1927 @@
+{
+  "scan_182": {
+    "Baseline1": {
+      "mean": {
+        "scans": {
+          "Baseline1": {
+            "cases": 182,
+            "recognition_cases": 78,
+            "recognition_top1": 0.01282051282051282,
+            "centerline_distance_px": 9.136081561639106,
+            "ink_iou": 0.060608118394422955,
+            "recall_2px": 0.21806908654660653,
+            "precision_2px": 0.17704939600632694,
+            "generated_points": 64,
+            "ended_with_eos": 1
+          }
+        }
+      },
+      "guided": {
+        "scans": {
+          "Baseline1": {
+            "cases": 182,
+            "recognition_cases": 78,
+            "recognition_top1": 1,
+            "centerline_distance_px": 5.7890777445868515,
+            "ink_iou": 0.12685197473873638,
+            "recall_2px": 0.32752835544798675,
+            "precision_2px": 0.23297844338982887,
+            "generated_points": 64,
+            "ended_with_eos": 1
+          }
+        }
+      }
+    },
+    "Baseline2": {
+      "cases": 182,
+      "hits": 77,
+      "scored": 78,
+      "px": 4.8315173957112245,
+      "iou": 0.1912998337892136,
+      "shape": 2.5922686360468106,
+      "pairs": 0,
+      "wins": 0
+    },
+    "Baseline3": {
+      "cases": 182,
+      "hits": 78,
+      "scored": 78,
+      "px": 4.581444379805812,
+      "iou": 0.17565281857836967,
+      "shape": 2.454479742930837,
+      "pairs": 0,
+      "wins": 0
+    }
+  },
+  "ablation": {
+    "seed": 2026120603,
+    "plan_sha256": "c80a04c5b8a1019b3990d6296ec79ebd943775394c7b5e999831df4056192b16",
+    "summary": {
+      "scans": {
+        "metrics": {
+          "Baseline2": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.807244945055284,
+            "iou": 0.18185240021046553,
+            "shape": 2.5770919356556368,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Baseline3": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.560663627976265,
+            "iou": 0.1669483825678178,
+            "shape": 2.4298421359177445,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Global only": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.561460701950202,
+            "iou": 0.16493417054919357,
+            "shape": 2.4221092527472727,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Legacy corpus": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.702137792518357,
+            "iou": 0.14407989214061534,
+            "shape": 2.4221354484368742,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No author embedding": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.5477244119820055,
+            "iou": 0.1663782108778079,
+            "shape": 2.426754551288565,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No edge recovery": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.549600457686861,
+            "iou": 0.1674751599042288,
+            "shape": 2.4427725116416124,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No ink flow": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.608043007718135,
+            "iou": 0.1678842022467973,
+            "shape": 2.4474013601971527,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No pen finish": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.58547043399757,
+            "iou": 0.16008595249579155,
+            "shape": 2.426248714662879,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No quality selection": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.6482209285544585,
+            "iou": 0.16264844193619407,
+            "shape": 2.441941610230375,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No registration": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.668078992933729,
+            "iou": 0.15792430932923945,
+            "shape": 2.442782983385111,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No scan layout": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.663141555848488,
+            "iou": 0.15802283693687633,
+            "shape": 2.501531995594575,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No shape rerank": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.648428718501091,
+            "iou": 0.16244911320152694,
+            "shape": 2.438431465665954,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No writer shift": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.565579689985058,
+            "iou": 0.16478109014269396,
+            "shape": 2.447263976906542,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Old donor rule": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.560663627976265,
+            "iou": 0.1669483825678178,
+            "shape": 2.4298421359177445,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Printed guide": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.958074781930752,
+            "iou": 0.15168262629325427,
+            "shape": 2.881716949385261,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Reference tone": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.560663627976265,
+            "iou": 0.1669483825678178,
+            "shape": 2.4298421359177445,
+            "pairs": 0,
+            "wins": 0
+          }
+        },
+        "paired": {
+          "Baseline3": {
+            "distance_delta": 0.0,
+            "distance_ci95": [
+              0.0,
+              0.0
+            ],
+            "iou_delta": 0.0,
+            "groups": 4
+          },
+          "No registration": {
+            "distance_delta": 0.10741536495746459,
+            "distance_ci95": [
+              -0.05932063228735662,
+              0.2741513622022858
+            ],
+            "iou_delta": -0.00902407323857834,
+            "groups": 4
+          },
+          "Global only": {
+            "distance_delta": 0.0007970739739379118,
+            "distance_ci95": [
+              -0.06120914599150151,
+              0.06582678549064808
+            ],
+            "iou_delta": -0.0020142120186242233,
+            "groups": 4
+          },
+          "No pen finish": {
+            "distance_delta": 0.024806806021306124,
+            "distance_ci95": [
+              -0.012426743000951507,
+              0.07868967833820002
+            ],
+            "iou_delta": -0.00686243007202624,
+            "groups": 4
+          },
+          "No writer shift": {
+            "distance_delta": 0.004916062008793826,
+            "distance_ci95": [
+              -0.010695051325599864,
+              0.020527175343187515
+            ],
+            "iou_delta": -0.0021672924251238167,
+            "groups": 4
+          },
+          "No author embedding": {
+            "distance_delta": -0.012939215994259137,
+            "distance_ci95": [
+              -0.04542113832330959,
+              0.011768858390198617
+            ],
+            "iou_delta": -0.0005701716900098845,
+            "groups": 4
+          },
+          "Old donor rule": {
+            "distance_delta": 0.0,
+            "distance_ci95": [
+              0.0,
+              0.0
+            ],
+            "iou_delta": 0.0,
+            "groups": 4
+          },
+          "No shape rerank": {
+            "distance_delta": 0.08776509052482623,
+            "distance_ci95": [
+              0.0,
+              0.2632952715744787
+            ],
+            "iou_delta": -0.004499269366290846,
+            "groups": 4
+          },
+          "No edge recovery": {
+            "distance_delta": -0.011063170289403651,
+            "distance_ci95": [
+              -0.02512411214258227,
+              0.003924770381893358
+            ],
+            "iou_delta": 0.0005267773364110069,
+            "groups": 4
+          },
+          "No quality selection": {
+            "distance_delta": 0.08755730057819373,
+            "distance_ci95": [
+              -0.014298577440144372,
+              0.25375928260957964
+            ],
+            "iou_delta": -0.004299940631623718,
+            "groups": 4
+          },
+          "No ink flow": {
+            "distance_delta": 0.04737937974187015,
+            "distance_ci95": [
+              -0.04013704339501033,
+              0.1712991887450347
+            ],
+            "iou_delta": 0.0009358196789794886,
+            "groups": 4
+          },
+          "No scan layout": {
+            "distance_delta": 0.10247792787222325,
+            "distance_ci95": [
+              -0.027055173747611544,
+              0.23201102949205804
+            ],
+            "iou_delta": -0.008925545630941452,
+            "groups": 4
+          },
+          "Reference tone": {
+            "distance_delta": 0.0,
+            "distance_ci95": [
+              0.0,
+              0.0
+            ],
+            "iou_delta": 0.0,
+            "groups": 4
+          },
+          "Printed guide": {
+            "distance_delta": 0.3974111539544872,
+            "distance_ci95": [
+              -0.010620300820550307,
+              0.7166921105129331
+            ],
+            "iou_delta": -0.015265756274563516,
+            "groups": 4
+          },
+          "Legacy corpus": {
+            "distance_delta": 0.1414741645420929,
+            "distance_ci95": [
+              -0.02911167155822833,
+              0.3120600006424141
+            ],
+            "iou_delta": -0.022868490427202452,
+            "groups": 4
+          },
+          "Baseline2": {
+            "distance_delta": 0.2465813170790192,
+            "distance_ci95": [
+              0.03331636994296722,
+              0.46921446220849417
+            ],
+            "iou_delta": 0.014904017642647744,
+            "groups": 4
+          }
+        },
+        "in_catalog": {
+          "Baseline2": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.807244945055284,
+            "iou": 0.18185240021046553,
+            "shape": 2.5770919356556368,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Baseline3": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.560663627976265,
+            "iou": 0.1669483825678178,
+            "shape": 2.4298421359177445,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Global only": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.561460701950202,
+            "iou": 0.16493417054919357,
+            "shape": 2.4221092527472727,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Legacy corpus": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.702137792518357,
+            "iou": 0.14407989214061534,
+            "shape": 2.4221354484368742,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No author embedding": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.5477244119820055,
+            "iou": 0.1663782108778079,
+            "shape": 2.426754551288565,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No edge recovery": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.549600457686861,
+            "iou": 0.1674751599042288,
+            "shape": 2.4427725116416124,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No ink flow": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.608043007718135,
+            "iou": 0.1678842022467973,
+            "shape": 2.4474013601971527,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No pen finish": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.58547043399757,
+            "iou": 0.16008595249579155,
+            "shape": 2.426248714662879,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No quality selection": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.6482209285544585,
+            "iou": 0.16264844193619407,
+            "shape": 2.441941610230375,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No registration": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.668078992933729,
+            "iou": 0.15792430932923945,
+            "shape": 2.442782983385111,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No scan layout": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.663141555848488,
+            "iou": 0.15802283693687633,
+            "shape": 2.501531995594575,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No shape rerank": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.648428718501091,
+            "iou": 0.16244911320152694,
+            "shape": 2.438431465665954,
+            "pairs": 0,
+            "wins": 0
+          },
+          "No writer shift": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.565579689985058,
+            "iou": 0.16478109014269396,
+            "shape": 2.447263976906542,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Old donor rule": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.560663627976265,
+            "iou": 0.1669483825678178,
+            "shape": 2.4298421359177445,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Printed guide": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.958074781930752,
+            "iou": 0.15168262629325427,
+            "shape": 2.881716949385261,
+            "pairs": 0,
+            "wins": 0
+          },
+          "Reference tone": {
+            "cases": 32,
+            "hits": 12,
+            "scored": 12,
+            "px": 4.560663627976265,
+            "iou": 0.1669483825678178,
+            "shape": 2.4298421359177445,
+            "pairs": 0,
+            "wins": 0
+          }
+        }
+      },
+      "test": {
+        "metrics": {
+          "Baseline2": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.572754357360079,
+            "iou": 0.2576738329732577,
+            "shape": 1.9927885748226966,
+            "pairs": 32,
+            "wins": 14
+          },
+          "Baseline3": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.4584514073795196,
+            "iou": 0.20971632163359896,
+            "shape": 1.8738363572336756,
+            "pairs": 32,
+            "wins": 13
+          },
+          "Global only": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.5575417810853107,
+            "iou": 0.1997470421325667,
+            "shape": 1.886205461780186,
+            "pairs": 32,
+            "wins": 16
+          },
+          "Legacy corpus": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.7364879482130116,
+            "iou": 0.1800960802548322,
+            "shape": 1.8922028197910525,
+            "pairs": 32,
+            "wins": 11
+          },
+          "No author embedding": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.4632865201086345,
+            "iou": 0.20963776475735016,
+            "shape": 1.869089864328548,
+            "pairs": 32,
+            "wins": 18
+          },
+          "No edge recovery": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.461528819848702,
+            "iou": 0.21040027432113487,
+            "shape": 1.8726839604263041,
+            "pairs": 32,
+            "wins": 13
+          },
+          "No ink flow": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.4627332592633966,
+            "iou": 0.21230680008269004,
+            "shape": 1.8660493200641495,
+            "pairs": 32,
+            "wins": 15
+          },
+          "No pen finish": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.4579655606668207,
+            "iou": 0.20893075419558396,
+            "shape": 1.8744501928279282,
+            "pairs": 32,
+            "wins": 12
+          },
+          "No quality selection": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.460566916668044,
+            "iou": 0.20879145166757745,
+            "shape": 1.8764442546851554,
+            "pairs": 32,
+            "wins": 14
+          },
+          "No registration": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.7333331429358494,
+            "iou": 0.18471613685550614,
+            "shape": 1.8871079429264659,
+            "pairs": 32,
+            "wins": 15
+          },
+          "No scan layout": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.4986169941442147,
+            "iou": 0.20897295466486132,
+            "shape": 1.8867034069055793,
+            "pairs": 32,
+            "wins": 18
+          },
+          "No shape rerank": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.453344378043912,
+            "iou": 0.2104207671380651,
+            "shape": 1.8738551547974223,
+            "pairs": 32,
+            "wins": 12
+          },
+          "No writer shift": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.46914461716164,
+            "iou": 0.20885008695619073,
+            "shape": 1.8549750892632206,
+            "pairs": 32,
+            "wins": 18
+          },
+          "Old donor rule": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.455648320342111,
+            "iou": 0.20837212594129823,
+            "shape": 1.877560385042102,
+            "pairs": 32,
+            "wins": 13
+          },
+          "Printed guide": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.85734572958504,
+            "iou": 0.18784305384989738,
+            "shape": 2.1656297643455438,
+            "pairs": 32,
+            "wins": 16
+          },
+          "Reference tone": {
+            "cases": 64,
+            "hits": 32,
+            "scored": 32,
+            "px": 3.448333625993973,
+            "iou": 0.21009345632331664,
+            "shape": 1.8720241350200837,
+            "pairs": 32,
+            "wins": 15
+          }
+        },
+        "paired": {
+          "Baseline3": {
+            "distance_delta": 0.0,
+            "distance_ci95": [
+              0.0,
+              0.0
+            ],
+            "iou_delta": 0.0,
+            "groups": 4,
+            "pair_rate_delta": 0.0,
+            "pair_rate_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "No registration": {
+            "distance_delta": 0.2748817355563298,
+            "distance_ci95": [
+              0.18052818541831978,
+              0.3613603367542539
+            ],
+            "iou_delta": -0.02500018477809283,
+            "groups": 4,
+            "pair_rate_delta": 0.0625,
+            "pair_rate_ci95": [
+              -0.09375,
+              0.28125
+            ]
+          },
+          "Global only": {
+            "distance_delta": 0.09909037370579114,
+            "distance_ci95": [
+              0.06836066193091307,
+              0.1298200854806692
+            ],
+            "iou_delta": -0.009969279501032272,
+            "groups": 4,
+            "pair_rate_delta": 0.09375,
+            "pair_rate_ci95": [
+              -0.125,
+              0.3125
+            ]
+          },
+          "No pen finish": {
+            "distance_delta": -0.00048584671269878005,
+            "distance_ci95": [
+              -0.003549257268676616,
+              0.0017715993618146741
+            ],
+            "iou_delta": -0.000785567438014998,
+            "groups": 4,
+            "pair_rate_delta": -0.03125,
+            "pair_rate_ci95": [
+              -0.09375,
+              0.0
+            ]
+          },
+          "No writer shift": {
+            "distance_delta": 0.010693209782120506,
+            "distance_ci95": [
+              -0.0032291894352264906,
+              0.03049915512063369
+            ],
+            "iou_delta": -0.0008662346774082386,
+            "groups": 4,
+            "pair_rate_delta": 0.15625,
+            "pair_rate_ci95": [
+              0.03125,
+              0.3125
+            ]
+          },
+          "No author embedding": {
+            "distance_delta": 0.004835112729114643,
+            "distance_ci95": [
+              -0.007270492634541558,
+              0.018085049468784968
+            ],
+            "iou_delta": -7.855687624880943e-05,
+            "groups": 4,
+            "pair_rate_delta": 0.15625,
+            "pair_rate_ci95": [
+              0.0,
+              0.3125
+            ]
+          },
+          "Old donor rule": {
+            "distance_delta": -0.002803087037408565,
+            "distance_ci95": [
+              -0.02540717703274708,
+              0.02047891485231955
+            ],
+            "iou_delta": -0.0013441956923007292,
+            "groups": 4,
+            "pair_rate_delta": 0.0,
+            "pair_rate_ci95": [
+              -0.15625,
+              0.125
+            ]
+          },
+          "No shape rerank": {
+            "distance_delta": -0.005107029335607388,
+            "distance_ci95": [
+              -0.015321088006822164,
+              0.0
+            ],
+            "iou_delta": 0.0007044455044661335,
+            "groups": 4,
+            "pair_rate_delta": -0.03125,
+            "pair_rate_ci95": [
+              -0.09375,
+              0.0
+            ]
+          },
+          "No edge recovery": {
+            "distance_delta": 0.0030774124691823578,
+            "distance_ci95": [
+              -0.008221657577387645,
+              0.01437648251575236
+            ],
+            "iou_delta": 0.0006839526875359043,
+            "groups": 4,
+            "pair_rate_delta": 0.0,
+            "pair_rate_ci95": [
+              -0.15625,
+              0.125
+            ]
+          },
+          "No quality selection": {
+            "distance_delta": 0.002115509288524761,
+            "distance_ci95": [
+              -0.007223291448077172,
+              0.00794870654978886
+            ],
+            "iou_delta": -0.0009248699660215224,
+            "groups": 4,
+            "pair_rate_delta": 0.03125,
+            "pair_rate_ci95": [
+              0.0,
+              0.09375
+            ]
+          },
+          "No ink flow": {
+            "distance_delta": 0.004281851883876944,
+            "distance_ci95": [
+              -0.005708004049830455,
+              0.01703337868857883
+            ],
+            "iou_delta": 0.0025904784490910627,
+            "groups": 4,
+            "pair_rate_delta": 0.0625,
+            "pair_rate_ci95": [
+              0.0,
+              0.125
+            ]
+          },
+          "No scan layout": {
+            "distance_delta": 0.04016558676469499,
+            "distance_ci95": [
+              -0.018167901017758125,
+              0.08861831743565979
+            ],
+            "iou_delta": -0.0007433669687376379,
+            "groups": 4,
+            "pair_rate_delta": 0.15625,
+            "pair_rate_ci95": [
+              -0.0625,
+              0.40625
+            ]
+          },
+          "Reference tone": {
+            "distance_delta": -0.010117781385546826,
+            "distance_ci95": [
+              -0.024802699792005778,
+              0.01418098564422315
+            ],
+            "iou_delta": 0.00037713468971768043,
+            "groups": 4,
+            "pair_rate_delta": 0.0625,
+            "pair_rate_ci95": [
+              -0.0625,
+              0.1875
+            ]
+          },
+          "Printed guide": {
+            "distance_delta": 0.39889432220552035,
+            "distance_ci95": [
+              0.28261622533534975,
+              0.5003091898847536
+            ],
+            "iou_delta": -0.02187326778370157,
+            "groups": 4,
+            "pair_rate_delta": 0.09375,
+            "pair_rate_ci95": [
+              -0.0625,
+              0.25
+            ]
+          },
+          "Legacy corpus": {
+            "distance_delta": 0.27803654083349194,
+            "distance_ci95": [
+              0.17207472583658567,
+              0.38999338067878186
+            ],
+            "iou_delta": -0.02962024137876676,
+            "groups": 4,
+            "pair_rate_delta": -0.0625,
+            "pair_rate_ci95": [
+              -0.25,
+              0.21875
+            ]
+          },
+          "Baseline2": {
+            "distance_delta": 0.11430294998055933,
+            "distance_ci95": [
+              0.03680389612976079,
+              0.19180200383135787
+            ],
+            "iou_delta": 0.04795751133965871,
+            "groups": 4,
+            "pair_rate_delta": 0.03125,
+            "pair_rate_ci95": [
+              0.0,
+              0.09375
+            ]
+          }
+        },
+        "in_catalog": {
+          "Baseline2": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.6951576229577268,
+            "iou": 0.25416417735189856,
+            "shape": 2.0407535477252443,
+            "pairs": 16,
+            "wins": 7
+          },
+          "Baseline3": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.638041001380456,
+            "iou": 0.20399087691859108,
+            "shape": 1.894344552596229,
+            "pairs": 16,
+            "wins": 5
+          },
+          "Global only": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.744015103492422,
+            "iou": 0.19105378022519637,
+            "shape": 1.8774618077891438,
+            "pairs": 16,
+            "wins": 11
+          },
+          "Legacy corpus": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.910578408593279,
+            "iou": 0.17425209770613292,
+            "shape": 1.8777212902123925,
+            "pairs": 16,
+            "wins": 5
+          },
+          "No author embedding": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.650070064152366,
+            "iou": 0.20332592888831494,
+            "shape": 1.8922666647150905,
+            "pairs": 16,
+            "wins": 7
+          },
+          "No edge recovery": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.6396254703735305,
+            "iou": 0.20442895532023397,
+            "shape": 1.8920583390083436,
+            "pairs": 16,
+            "wins": 6
+          },
+          "No ink flow": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.633177124297116,
+            "iou": 0.2054481138892718,
+            "shape": 1.8902940990818835,
+            "pairs": 16,
+            "wins": 4
+          },
+          "No pen finish": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.6360624008859563,
+            "iou": 0.20328508678265528,
+            "shape": 1.8942299368270963,
+            "pairs": 16,
+            "wins": 5
+          },
+          "No quality selection": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.635204707308597,
+            "iou": 0.20326965445928769,
+            "shape": 1.8984992611828018,
+            "pairs": 16,
+            "wins": 6
+          },
+          "No registration": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.9046545279719145,
+            "iou": 0.1762889770207582,
+            "shape": 1.8794144206200079,
+            "pairs": 16,
+            "wins": 5
+          },
+          "No scan layout": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.6163389406690305,
+            "iou": 0.20308727448401329,
+            "shape": 1.890108968205854,
+            "pairs": 16,
+            "wins": 9
+          },
+          "No shape rerank": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.627826942709241,
+            "iou": 0.20539976792752335,
+            "shape": 1.8943821477237222,
+            "pairs": 16,
+            "wins": 4
+          },
+          "No writer shift": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.651730581542034,
+            "iou": 0.20317101604833412,
+            "shape": 1.8790383506735366,
+            "pairs": 16,
+            "wins": 10
+          },
+          "Old donor rule": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.638041001380456,
+            "iou": 0.20399087691859108,
+            "shape": 1.894344552596229,
+            "pairs": 16,
+            "wins": 5
+          },
+          "Printed guide": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.8632031354901217,
+            "iou": 0.19838074612300122,
+            "shape": 2.1678542532933234,
+            "pairs": 16,
+            "wins": 7
+          },
+          "Reference tone": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.6185292604186916,
+            "iou": 0.20206713833987114,
+            "shape": 1.8993406765764027,
+            "pairs": 16,
+            "wins": 5
+          }
+        },
+        "outside_catalog": {
+          "Baseline2": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.450351091762431,
+            "iou": 0.26118348859461676,
+            "shape": 1.9448236019201488,
+            "pairs": 16,
+            "wins": 7
+          },
+          "Baseline3": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.278861813378583,
+            "iou": 0.21544176634860684,
+            "shape": 1.8533281618711221,
+            "pairs": 16,
+            "wins": 8
+          },
+          "Global only": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.3710684586781996,
+            "iou": 0.20844030403993705,
+            "shape": 1.8949491157712284,
+            "pairs": 16,
+            "wins": 5
+          },
+          "Legacy corpus": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.5623974878327442,
+            "iou": 0.18594006280353148,
+            "shape": 1.9066843493697125,
+            "pairs": 16,
+            "wins": 6
+          },
+          "No author embedding": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.2765029760649025,
+            "iou": 0.21594960062638538,
+            "shape": 1.8459130639420056,
+            "pairs": 16,
+            "wins": 11
+          },
+          "No edge recovery": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.2834321693238735,
+            "iou": 0.2163715933220358,
+            "shape": 1.8533095818442646,
+            "pairs": 16,
+            "wins": 7
+          },
+          "No ink flow": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.292289394229677,
+            "iou": 0.21916548627610827,
+            "shape": 1.8418045410464152,
+            "pairs": 16,
+            "wins": 11
+          },
+          "No pen finish": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.2798687204476855,
+            "iou": 0.21457642160851265,
+            "shape": 1.8546704488287602,
+            "pairs": 16,
+            "wins": 7
+          },
+          "No quality selection": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.285929126027492,
+            "iou": 0.2143132488758672,
+            "shape": 1.8543892481875088,
+            "pairs": 16,
+            "wins": 8
+          },
+          "No registration": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.5620117578997843,
+            "iou": 0.1931432966902541,
+            "shape": 1.8948014652329241,
+            "pairs": 16,
+            "wins": 10
+          },
+          "No scan layout": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.380895047619399,
+            "iou": 0.21485863484570938,
+            "shape": 1.8832978456053044,
+            "pairs": 16,
+            "wins": 9
+          },
+          "No shape rerank": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.278861813378583,
+            "iou": 0.21544176634860684,
+            "shape": 1.8533281618711221,
+            "pairs": 16,
+            "wins": 8
+          },
+          "No writer shift": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.2865586527812467,
+            "iou": 0.21452915786404733,
+            "shape": 1.8309118278529048,
+            "pairs": 16,
+            "wins": 8
+          },
+          "Old donor rule": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.273255639303766,
+            "iou": 0.2127533749640054,
+            "shape": 1.8607762174879752,
+            "pairs": 16,
+            "wins": 8
+          },
+          "Printed guide": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.851488323679958,
+            "iou": 0.17730536157679358,
+            "shape": 2.163405275397764,
+            "pairs": 16,
+            "wins": 9
+          },
+          "Reference tone": {
+            "cases": 32,
+            "hits": 16,
+            "scored": 16,
+            "px": 3.2781379915692543,
+            "iou": 0.21811977430676216,
+            "shape": 1.8447075934637647,
+            "pairs": 16,
+            "wins": 10
+          }
+        }
+      }
+    }
+  },
+  "held_out_test": {
+    "seed": 2026120603,
+    "plan_sha256": "ddbc22e963dea9d97de2a9be24c329f854e0bc753334a32b6408035879cee14b",
+    "summary": {
+      "test": {
+        "metrics": {
+          "Baseline2": {
+            "cases": 384,
+            "hits": 191,
+            "scored": 192,
+            "px": 3.9438371365617093,
+            "iou": 0.2515533622162915,
+            "shape": 2.010977693045622,
+            "pairs": 192,
+            "wins": 117
+          },
+          "Baseline3": {
+            "cases": 384,
+            "hits": 184,
+            "scored": 192,
+            "px": 3.788495531578218,
+            "iou": 0.20005261829135482,
+            "shape": 1.9099038236940746,
+            "pairs": 192,
+            "wins": 113
+          },
+          "Legacy corpus": {
+            "cases": 384,
+            "hits": 187,
+            "scored": 192,
+            "px": 4.033761403298941,
+            "iou": 0.1700576218578177,
+            "shape": 1.9602748740149771,
+            "pairs": 192,
+            "wins": 109
+          }
+        },
+        "paired": {
+          "Baseline3": {
+            "distance_delta": 0.0,
+            "distance_ci95": [
+              0.0,
+              0.0
+            ],
+            "iou_delta": 0.0,
+            "groups": 16,
+            "pair_rate_delta": 0.0,
+            "pair_rate_ci95": [
+              0.0,
+              0.0
+            ]
+          },
+          "Legacy corpus": {
+            "distance_delta": 0.2452658717207229,
+            "distance_ci95": [
+              0.19615362188906643,
+              0.2949852835820961
+            ],
+            "iou_delta": -0.029994996433537115,
+            "groups": 16,
+            "pair_rate_delta": -0.020833333333333332,
+            "pair_rate_ci95": [
+              -0.08854166666666667,
+              0.052083333333333336
+            ]
+          },
+          "Baseline2": {
+            "distance_delta": 0.15534160498349117,
+            "distance_ci95": [
+              0.10569050018920657,
+              0.2026773689309501
+            ],
+            "iou_delta": 0.05150074392493668,
+            "groups": 16,
+            "pair_rate_delta": 0.020833333333333332,
+            "pair_rate_ci95": [
+              -0.11458333333333333,
+              0.15104166666666666
+            ]
+          }
+        },
+        "in_catalog": {
+          "Baseline2": {
+            "cases": 192,
+            "hits": 95,
+            "scored": 96,
+            "px": 3.9321375003866454,
+            "iou": 0.25508217556444046,
+            "shape": 1.9865190984919192,
+            "pairs": 96,
+            "wins": 59
+          },
+          "Baseline3": {
+            "cases": 192,
+            "hits": 95,
+            "scored": 96,
+            "px": 3.760020343276091,
+            "iou": 0.20496575972705222,
+            "shape": 1.8763139929908585,
+            "pairs": 96,
+            "wins": 58
+          },
+          "Legacy corpus": {
+            "cases": 192,
+            "hits": 94,
+            "scored": 96,
+            "px": 4.015851388246296,
+            "iou": 0.17400095655331949,
+            "shape": 1.9152231926720886,
+            "pairs": 96,
+            "wins": 58
+          }
+        },
+        "outside_catalog": {
+          "Baseline2": {
+            "cases": 192,
+            "hits": 96,
+            "scored": 96,
+            "px": 3.9555367727367727,
+            "iou": 0.2480245488681425,
+            "shape": 2.0354362875993237,
+            "pairs": 96,
+            "wins": 58
+          },
+          "Baseline3": {
+            "cases": 192,
+            "hits": 89,
+            "scored": 96,
+            "px": 3.816970719880345,
+            "iou": 0.19513947685565738,
+            "shape": 1.9434936543972907,
+            "pairs": 96,
+            "wins": 55
+          },
+          "Legacy corpus": {
+            "cases": 192,
+            "hits": 93,
+            "scored": 96,
+            "px": 4.051671418351585,
+            "iou": 0.1661142871623159,
+            "shape": 2.0053265553578656,
+            "pairs": 96,
+            "wins": 51
+          }
+        }
+      }
+    }
+  },
+  "writer_scaling": {
+    "test": {
+      "metrics": {
+        "Baseline3": {
+          "cases": 64,
+          "hits": 32,
+          "scored": 32,
+          "px": 3.4584514073795196,
+          "iou": 0.20971632163359896,
+          "shape": 1.8738363572336756,
+          "pairs": 32,
+          "wins": 13
+        },
+        "Fit 108 seed 301": {
+          "cases": 64,
+          "hits": 32,
+          "scored": 32,
+          "px": 3.476439925892019,
+          "iou": 0.2098473409113125,
+          "shape": 1.8724195826441294,
+          "pairs": 32,
+          "wins": 16
+        },
+        "Fit 108 seed 607": {
+          "cases": 64,
+          "hits": 32,
+          "scored": 32,
+          "px": 3.4624344190598744,
+          "iou": 0.2092747279923871,
+          "shape": 1.8679241761724643,
+          "pairs": 32,
+          "wins": 17
+        },
+        "Fit 108 seed 929": {
+          "cases": 64,
+          "hits": 32,
+          "scored": 32,
+          "px": 3.4600773033716403,
+          "iou": 0.210291008409796,
+          "shape": 1.855665963381304,
+          "pairs": 32,
+          "wins": 17
+        },
+        "Fit 54 seed 301": {
+          "cases": 64,
+          "hits": 32,
+          "scored": 32,
+          "px": 3.469634381571977,
+          "iou": 0.20965806188336916,
+          "shape": 1.8676516823347107,
+          "pairs": 32,
+          "wins": 15
+        },
+        "Fit 54 seed 607": {
+          "cases": 64,
+          "hits": 32,
+          "scored": 32,
+          "px": 3.469943468818622,
+          "iou": 0.20892754281139406,
+          "shape": 1.8614212572391684,
+          "pairs": 32,
+          "wins": 18
+        },
+        "Fit 54 seed 929": {
+          "cases": 64,
+          "hits": 32,
+          "scored": 32,
+          "px": 3.464038006603573,
+          "iou": 0.20959253543706435,
+          "shape": 1.8653063252675004,
+          "pairs": 32,
+          "wins": 18
+        }
+      },
+      "paired": {
+        "Fit 54 seed 301": {
+          "distance_delta": 0.011182974192457198,
+          "distance_ci95": [
+            -0.0075296673290021765,
+            0.029895615713916572
+          ],
+          "iou_delta": -5.825975022979372e-05,
+          "groups": 4,
+          "pair_rate_delta": 0.0625,
+          "pair_rate_ci95": [
+            -0.0625,
+            0.1875
+          ]
+        },
+        "Fit 108 seed 301": {
+          "distance_delta": 0.017988518512499666,
+          "distance_ci95": [
+            0.004649646543781458,
+            0.03362624007355233
+          ],
+          "iou_delta": 0.0001310192777135115,
+          "groups": 4,
+          "pair_rate_delta": 0.09375,
+          "pair_rate_ci95": [
+            0.0,
+            0.1875
+          ]
+        },
+        "Fit 54 seed 607": {
+          "distance_delta": 0.01149206143910246,
+          "distance_ci95": [
+            -0.010191780023517519,
+            0.03317590290172244
+          ],
+          "iou_delta": -0.0007887788222049115,
+          "groups": 4,
+          "pair_rate_delta": 0.15625,
+          "pair_rate_ci95": [
+            0.0625,
+            0.25
+          ]
+        },
+        "Fit 108 seed 607": {
+          "distance_delta": 0.003983011680354892,
+          "distance_ci95": [
+            -0.02581188962710844,
+            0.03851200906671702
+          ],
+          "iou_delta": -0.0004415936412118488,
+          "groups": 4,
+          "pair_rate_delta": 0.125,
+          "pair_rate_ci95": [
+            0.0,
+            0.28125
+          ]
+        },
+        "Fit 54 seed 929": {
+          "distance_delta": 0.005586599224053659,
+          "distance_ci95": [
+            -0.013078140228743595,
+            0.024251338676850913
+          ],
+          "iou_delta": -0.00012378619653462643,
+          "groups": 4,
+          "pair_rate_delta": 0.15625,
+          "pair_rate_ci95": [
+            0.125,
+            0.21875
+          ]
+        },
+        "Fit 108 seed 929": {
+          "distance_delta": 0.0016258959921208495,
+          "distance_ci95": [
+            -0.016048462410462122,
+            0.01930025439470382
+          ],
+          "iou_delta": 0.0005746867761970391,
+          "groups": 4,
+          "pair_rate_delta": 0.125,
+          "pair_rate_ci95": [
+            0.03125,
+            0.21875
+          ]
+        }
+      }
+    },
+    "scans": {
+      "metrics": {
+        "Baseline3": {
+          "cases": 32,
+          "hits": 12,
+          "scored": 12,
+          "px": 4.560663627976265,
+          "iou": 0.1669483825678178,
+          "shape": 2.4298421359177445,
+          "pairs": 0,
+          "wins": 0
+        },
+        "Fit 108 seed 301": {
+          "cases": 32,
+          "hits": 11,
+          "scored": 12,
+          "px": 4.560440199876864,
+          "iou": 0.16646216985638151,
+          "shape": 2.4474803387515696,
+          "pairs": 0,
+          "wins": 0
+        },
+        "Fit 108 seed 607": {
+          "cases": 32,
+          "hits": 12,
+          "scored": 12,
+          "px": 4.57177090465646,
+          "iou": 0.16682793750646852,
+          "shape": 2.440058625776785,
+          "pairs": 0,
+          "wins": 0
+        },
+        "Fit 108 seed 929": {
+          "cases": 32,
+          "hits": 12,
+          "scored": 12,
+          "px": 4.553356506156888,
+          "iou": 0.16591489723730354,
+          "shape": 2.440539961390739,
+          "pairs": 0,
+          "wins": 0
+        },
+        "Fit 54 seed 301": {
+          "cases": 32,
+          "hits": 12,
+          "scored": 12,
+          "px": 4.585036825218431,
+          "iou": 0.16612660359097722,
+          "shape": 2.450714990048369,
+          "pairs": 0,
+          "wins": 0
+        },
+        "Fit 54 seed 607": {
+          "cases": 32,
+          "hits": 12,
+          "scored": 12,
+          "px": 4.57004003490865,
+          "iou": 0.16644925477575853,
+          "shape": 2.4516991125887273,
+          "pairs": 0,
+          "wins": 0
+        },
+        "Fit 54 seed 929": {
+          "cases": 32,
+          "hits": 12,
+          "scored": 12,
+          "px": 4.577125004637814,
+          "iou": 0.16690700731071992,
+          "shape": 2.4455745960956836,
+          "pairs": 0,
+          "wins": 0
+        }
+      },
+      "paired": {
+        "Fit 54 seed 301": {
+          "distance_delta": 0.02437319724216684,
+          "distance_ci95": [
+            -0.00024169829559475553,
+            0.049920281992753154
+          ],
+          "iou_delta": -0.0008217789768405735,
+          "groups": 4
+        },
+        "Fit 108 seed 301": {
+          "distance_delta": -0.00022342809940070762,
+          "distance_ci95": [
+            -0.016035689427646882,
+            0.017679643733970768
+          ],
+          "iou_delta": -0.00048621271143627727,
+          "groups": 4
+        },
+        "Fit 54 seed 607": {
+          "distance_delta": 0.009376406932385728,
+          "distance_ci95": [
+            -0.021193718798976496,
+            0.04469609533266171
+          ],
+          "iou_delta": -0.0004991277920592505,
+          "groups": 4
+        },
+        "Fit 108 seed 607": {
+          "distance_delta": 0.011107276680195427,
+          "distance_ci95": [
+            -0.026575607637284254,
+            0.04879016099767511
+          ],
+          "iou_delta": -0.00012044506134928096,
+          "groups": 4
+        },
+        "Fit 54 seed 929": {
+          "distance_delta": 0.01646137666154937,
+          "distance_ci95": [
+            0.002445699543955321,
+            0.038372814199115715
+          ],
+          "iou_delta": -4.137525709786206e-05,
+          "groups": 4
+        },
+        "Fit 108 seed 929": {
+          "distance_delta": -0.0073071218193764,
+          "distance_ci95": [
+            -0.023765187759146877,
+            0.010476249977515326
+          ],
+          "iou_delta": -0.0010334853305142457,
+          "groups": 4
+        }
+      }
+    }
+  },
+  "held_out_writer_shift": {
+    "metrics": {
+      "Baseline3": {
+        "cases": 384,
+        "hits": 184,
+        "scored": 192,
+        "px": 3.788495531578218,
+        "iou": 0.20005261829135482,
+        "shape": 1.9099038236940746,
+        "pairs": 192,
+        "wins": 113
+      },
+      "Spot without writer shift": {
+        "cases": 384,
+        "hits": 187,
+        "scored": 192,
+        "px": 3.791033629559045,
+        "iou": 0.1994533394382441,
+        "shape": 1.9084978383159457,
+        "pairs": 192,
+        "wins": 113
+      }
+    },
+    "paired": {
+      "distance_delta": 0.0025380979808271227,
+      "distance_ci95": [
+        -0.004614526183568824,
+        0.00990012986450992
+      ],
+      "iou_delta": -0.0005992788531107152,
+      "groups": 16,
+      "pair_rate_delta": 0.0,
+      "pair_rate_ci95": [
+        -0.06770833333333333,
+        0.06770833333333333
+      ]
+    }
+  },
+  "verification": {
+    "verified_trajectories": 2208,
+    "recognizer_on_truth": {
+      "hits": 172,
+      "scored": 192
+    },
+    "spot_catalog_coverage": {
+      "true": 192,
+      "false": 192
+    },
+    "baseline3_intervals": {
+      "distance": [
+        3.58563737299931,
+        3.9929491514541278
+      ],
+      "recognition_rate": [
+        0.9270833333333334,
+        0.984375
+      ],
+      "writer_pair_rate": [
+        0.5,
+        0.671875
+      ]
+    },
+    "history_author_target_overlap": 0,
+    "spot_donor_usage": {
+      "donor": 384,
+      "original_ink": 384,
+      "reranked": 16
+    },
+    "pixel_changed_cases": {
+      "spot/test/Baseline3": 0,
+      "spot/test/Legacy corpus": 384,
+      "spot/test/Baseline2": 384,
+      "ablation/test/No pen finish": 8,
+      "ablation/scans/No pen finish": 18,
+      "ablation/test/No writer shift": 64,
+      "ablation/scans/No writer shift": 32,
+      "ablation/test/No author embedding": 64,
+      "ablation/scans/No author embedding": 32,
+      "ablation/test/No registration": 64,
+      "ablation/scans/No registration": 32,
+      "ablation/test/No ink flow": 50,
+      "ablation/scans/No ink flow": 22,
+      "ablation/test/Global only": 64,
+      "ablation/scans/Global only": 32,
+      "ablation/test/No edge recovery": 64,
+      "ablation/scans/No edge recovery": 32,
+      "ablation/test/Old donor rule": 14,
+      "ablation/scans/Old donor rule": 0,
+      "ablation/test/Printed guide": 64,
+      "ablation/scans/Printed guide": 32,
+      "ablation/test/Baseline2": 64,
+      "ablation/scans/Baseline2": 32,
+      "ablation/test/No scan layout": 64,
+      "ablation/scans/No scan layout": 32,
+      "ablation/test/Reference tone": 64,
+      "ablation/scans/Reference tone": 0,
+      "ablation/test/Baseline3": 0,
+      "ablation/scans/Baseline3": 0,
+      "ablation/test/No shape rerank": 1,
+      "ablation/scans/No shape rerank": 2,
+      "ablation/test/Legacy corpus": 64,
+      "ablation/scans/Legacy corpus": 32,
+      "ablation/test/No quality selection": 57,
+      "ablation/scans/No quality selection": 24
+    },
+    "reference_distance_median": 2.4261655866157152,
+    "reference_strata": {
+      "similar_references": {
+        "Baseline2": {
+          "cases": 192,
+          "hits": 96,
+          "scored": 96,
+          "px": 3.995727319863402,
+          "iou": 0.24726759048519292,
+          "shape": 1.9936311598654468,
+          "pairs": 96,
+          "wins": 57
+        },
+        "Baseline3": {
+          "cases": 192,
+          "hits": 94,
+          "scored": 96,
+          "px": 3.8394321917216336,
+          "iou": 0.20271858666912493,
+          "shape": 1.8982401999312553,
+          "pairs": 96,
+          "wins": 52
+        },
+        "Legacy corpus": {
+          "cases": 192,
+          "hits": 92,
+          "scored": 96,
+          "px": 4.151415599403954,
+          "iou": 0.16821529801684562,
+          "shape": 1.9740915139021187,
+          "pairs": 96,
+          "wins": 52
+        }
+      },
+      "distinct_references": {
+        "Baseline2": {
+          "cases": 192,
+          "hits": 95,
+          "scored": 96,
+          "px": 3.891946953260016,
+          "iou": 0.25583913394739005,
+          "shape": 2.0283242262257963,
+          "pairs": 96,
+          "wins": 60
+        },
+        "Baseline3": {
+          "cases": 192,
+          "hits": 90,
+          "scored": 96,
+          "px": 3.737558871434802,
+          "iou": 0.19738664991358468,
+          "shape": 1.9215674474568938,
+          "pairs": 96,
+          "wins": 61
+        },
+        "Legacy corpus": {
+          "cases": 192,
+          "hits": 95,
+          "scored": 96,
+          "px": 3.9161072071939276,
+          "iou": 0.17189994569878977,
+          "shape": 1.9464582341278358,
+          "pairs": 96,
+          "wins": 57
+        }
+      }
+    },
+    "raster_training_strata": {
+      "in_raster_training": {
+        "Baseline2": {
+          "cases": 192,
+          "hits": 191,
+          "scored": 192,
+          "px": 3.7928524922971345,
+          "iou": 0.2594106393429579,
+          "shape": 1.9850424167474607,
+          "pairs": 96,
+          "wins": 58
+        },
+        "Baseline3": {
+          "cases": 192,
+          "hits": 184,
+          "scored": 192,
+          "px": 3.7057153879165963,
+          "iou": 0.2037516275133645,
+          "shape": 1.9121312540971096,
+          "pairs": 96,
+          "wins": 56
+        },
+        "Legacy corpus": {
+          "cases": 192,
+          "hits": 187,
+          "scored": 192,
+          "px": 3.970211600197415,
+          "iou": 0.17503504023399954,
+          "shape": 1.9633708044694291,
+          "pairs": 96,
+          "wins": 54
+        }
+      },
+      "outside_raster_training": {
+        "Baseline2": {
+          "cases": 192,
+          "hits": 0,
+          "scored": 0,
+          "px": 4.094821780826284,
+          "iou": 0.24369608508962506,
+          "shape": 2.0369129693437826,
+          "pairs": 96,
+          "wins": 59
+        },
+        "Baseline3": {
+          "cases": 192,
+          "hits": 0,
+          "scored": 0,
+          "px": 3.87127567523984,
+          "iou": 0.19635360906934513,
+          "shape": 1.9076763932910394,
+          "pairs": 96,
+          "wins": 57
+        },
+        "Legacy corpus": {
+          "cases": 192,
+          "hits": 0,
+          "scored": 0,
+          "px": 4.097311206400467,
+          "iou": 0.16508020348163585,
+          "shape": 1.9571789435605254,
+          "pairs": 96,
+          "wins": 55
+        }
+      }
+    }
+  }
+}

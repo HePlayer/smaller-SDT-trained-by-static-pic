@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Baseline1 · 静态伪轨迹 SDT</title>
+
+<style>:root{font-family:"Instrument Sans","Microsoft YaHei",system-ui,sans-serif;color:#182333;background:#f3f5f7;line-height:1.65;--line:#d8e0e6;--paper:#fff;--soft:#edf4f6}
+*{box-sizing:border-box}body{margin:0}a{color:inherit;text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+header{color:#fff;background:#15283a;padding:clamp(2.2rem,7vw,6rem) 1.25rem 3rem;border-top:.5rem solid var(--accent)}
+.wrap{max-width:1130px;margin:auto}.return{display:inline-block;color:#cfe3ef;font-size:1rem}h1{font-size:clamp(2rem,6vw,4.2rem);letter-spacing:-.02em;margin:.65rem 0 .2rem;line-height:1.15}header p{max-width:710px;color:#e1eef6;font-size:1.07rem;margin:1rem 0 0;overflow-wrap:anywhere}
+nav{background:#fff;border-bottom:1px solid var(--line)}nav .wrap{display:flex;flex-wrap:wrap;gap:.2rem .9rem;padding:.55rem 1.25rem}nav a{font-weight:680;padding:.45rem .35rem;text-decoration:none;border-bottom:2px solid transparent}nav a:hover{border-color:var(--accent)}
+main{padding:0 1.25rem 3rem}section{padding-top:2.1rem;scroll-margin-top:1rem}h2{font-size:1.65rem;margin:0 0 .4rem;line-height:1.3}h3{font-size:1.12rem;margin:0 0 .3rem}p{margin:.45rem 0 1rem;color:#364658}.panel{border:1px solid var(--line);border-radius:14px;background:var(--paper);padding:clamp(.9rem,2vw,1.35rem);margin:1rem 0}
+.path{display:flex;gap:.45rem;align-items:stretch}.node{display:flex;flex-direction:column;justify-content:center;flex:1 1 0;min-width:0;background:var(--soft);border:1px solid #c9d9e1;border-radius:9px;padding:.65rem .7rem;overflow-wrap:anywhere}.node strong{display:block;line-height:1.3}.node small{display:block;font-size:.84rem;line-height:1.45;color:#354859;margin-top:.28rem}.arrow{align-self:center;color:var(--accent);font-size:1.2rem;font-weight:800}.lanes{display:grid;gap:.7rem}.lane{display:grid;grid-template-columns:minmax(105px, .7fr) 5fr;align-items:center;gap:.65rem}.lane>span{font-weight:700;color:var(--accent)}
+.card-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}.card-grid .panel{margin:0}.equation{display:block;margin:0 0 .75rem;border-left:.23rem solid var(--accent);background:var(--soft);padding:.85rem;border-radius:0 9px 9px 0;overflow-wrap:anywhere;font:600 .98rem/1.75 Consolas,"Microsoft YaHei",monospace}.source{color:#3a5369;font-size:.87rem}
+footer{border-top:1px solid var(--line);padding:1.3rem;color:#3a5369}footer p{margin:0}
+@media(max-width:790px){.path{flex-direction:column}.arrow{transform:rotate(90deg);line-height:1}.lane{grid-template-columns:1fr;gap:.25rem}.card-grid{grid-template-columns:1fr}nav .wrap{gap:.3rem .65rem} section{padding-top:1.65rem}}
+@media print{header{background:#fff;color:#111;padding:.5rem 0 1rem}header p,.return{color:#333}nav{display:none}section .panel{break-inside:avoid}body{background:#fff}}
+:root{--accent:#00727c}</style>
+</head>
+<body>
+<header><div class="wrap"><a class="return" href="README.md">Baseline1 README</a>
+<h1>静态伪轨迹 SDT</h1><p>从静态图提取训练轨迹，经轻量 Transformer 解码器逐点生成手写字。冻结版每字最多 64 个几何点。</p></div></header>
+<nav aria-label="章节"><div class="wrap"><a href="#flow">算法流程</a><a href="#trajectory">静态图转笔迹</a><a href="#graph">计算图</a><a href="#training">训练方法</a><a href="#loss">损失函数</a></div></nav>
+<main class="wrap">
+<section id="flow"><h2>算法流程</h2><p>从推理输入到生成文件的执行顺序。</p><div class="panel"><div class="path"><div class="node"><strong>输入</strong><small>一张参考手写字和目标印刷字</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>图像编码</strong><small>内容向量和两级风格特征</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>自回归解码</strong><small>从历史点预测下一点与笔状态</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>渲染</strong><small>PNG 和位移序列 NPZ</small></div></div></div></section>
+<section id="trajectory">
+  <h2>静态图如何变成伪轨迹</h2>
+  <p>静态图只保留最终墨迹；以下顺序是编码器依据几何规则构造的训练序列，不是恢复出的真实书写时间或笔顺。为保护数据集中作者的手写样本，本仓库不发布对应原始扫描及其逐步派生图。</p>
+  <div class="encoding-grid">
+    <article class="panel">
+      <h3>处理步骤</h3>
+      <ol><li>灰度与反色校正，阈值分割墨迹并删除小连通噪点。</li><li>等比例缩放并放入统一画布。</li><li>细化墨迹为中心线，建立像素邻接图并抑制直角处的伪对角边。</li><li>从未遍历边开始确定性地覆盖图边；分叉处优先沿方向较直的边延伸。</li><li>所有路径共享最多 64 个几何点的预算，按弧长重采样并尽量保留端点。</li><li>编码相对位移和 down/up 状态，最后追加 EOS。</li></ol>
+      <p>骨架压掉笔画宽度。几何连通也不能证明作者是否在交叉处抬笔，因此结果应理解为伪轨迹标签。</p>
+    </article>
+    <article class="panel">
+      <h3>伪代码</h3>
+      <pre class="encoding-code"><code>gray, ink = prepare_canvas(image, side=128)
+graph = pixel_graph(skeletonize(ink))
+paths = deterministic_edge_cover(graph)
+paths = sample_by_arc_length(paths, budget=64)
+previous = (0, 0)
+for path in paths:
+    for point in path:
+        delta = normalize(point) - previous
+        emit [delta.x, delta.y, down_or_up_at_path_end]
+        previous = normalize(point)
+emit [0, 0, 0, 0, EOS]</code></pre>
+    </article>
+  </div>
+  <p class="source"><a href="src/handwrittenstyletransfer/geometry/skeleton.py">静态编码实现</a></p>
+</section>
+<section id="graph"><h2>计算图</h2><p>各行按数据流从左到右排列。风格和内容的汇合位置在节点内标明。</p>
+<div class="panel lanes"><div class="lane"><span>内容</span><div class="path"><div class="node"><strong>目标印刷字</strong><small>灰度墨迹</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>内容 CNN</strong><small>空间特征</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>池化</strong><small>内容 token</small></div></div></div>
+<div class="lane"><span>风格</span><div class="path"><div class="node"><strong>参考手写字</strong><small>单张图</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>风格 CNN + 共享 Transformer</strong><small>图像 token</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>作者 / 字形头</strong><small>两组风格 memory</small></div></div></div>
+<div class="lane"><span>轨迹</span><div class="path"><div class="node"><strong>内容 token + 历史点</strong><small>因果序列</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>作者解码器 → 字形解码器</strong><small>依次读取两组 memory</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>GMM + 笔状态</strong><small>位移，以及落笔 / 抬笔 / EOS</small></div></div></div></div></section>
+<section id="training"><h2>训练方法</h2><p>训练策略来自发布的 Baseline1 配置。内容分类头用于预训练。联合训练时，两张参考构成作者对比正样本，生成分支读取第一张。自由推理使用模型已经生成的点。印刷引导可约束位置和分段。</p><div class="panel"><div class="path"><div class="node"><strong>内容预训练</strong><small>标准字图经内容编码器做汉字分类</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>构造静态标签</strong><small>图像二值化、骨架成链、等弧长采样</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>配对采样</strong><small>一个目标手写字和同作者两张异字参考</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>教师强制</strong><small>用真实伪轨迹前缀预测下一个 token</small></div><span class="arrow" aria-hidden="true">→</span><div class="node"><strong>按作者留出</strong><small>每隔若干轮生成固定六字</small></div></div></div></section>
+<section id="loss"><h2>损失函数</h2><div class="card-grid"><article class="panel"><h3>位移 GMM</h3><code class="equation">L_move = −mean log Σₖ πₖ N(Δx, Δy | μₖ, Σₖ)</code><p>每一步用 20 个双变量分量描述下一次位移。结束与填充位置不计入位移损失。</p></article>
+<article class="panel"><h3>笔状态交叉熵</h3><code class="equation">L_pen = CE(logits, down / up / EOS)</code><p>有效位置参与分类，填充忽略。EOS 单独占一个 token。</p></article>
+<article class="panel"><h3>作者和字形对比</h3><code class="equation">L_style = WriterNCE + GlyphNCE</code><p>作者正样本来自同一作者的不同参考字；字形正样本来自同一参考图特征中的局部采样。</p></article>
+<article class="panel"><h3>联合目标</h3><code class="equation">L = L_move + 2 L_pen + L_style</code><p>内容编码预训练另用汉字分类交叉熵。这里展示冻结版本启用的联合项。</p></article></div></section>
+</main>
+<footer><div class="wrap"><p class="source"><a href="src/handwrittenstyletransfer/geometry/skeleton.py">静态编码</a> · <a href="src/handwrittenstyletransfer/models/sdt.py">模型计算</a> · <a href="src/handwrittenstyletransfer/training/sdt_losses.py">损失实现</a> · <a href="train.py">训练入口</a></p></div></footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+{
+  "baseline": "baseline1",
+  "mode": "mean",
+  "items": [
+    {
+      "character": "且",
+      "code": "4E14",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.0
+    },
+    {
+      "character": "何",
+      "code": "4F55",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.078125
+    },
+    {
+      "character": "叶",
+      "code": "53F6",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.015625
+    },
+    {
+      "character": "吟",
+      "code": "541F",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.390625
+    },
+    {
+      "character": "听",
+      "code": "542C",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.1875
+    },
+    {
+      "character": "啸",
+      "code": "5578",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.0
+    },
+    {
+      "character": "声",
+      "code": "58F0",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.203125
+    },
+    {
+      "character": "妨",
+      "code": "59A8",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.0
+    },
+    {
+      "character": "打",
+      "code": "6253",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.078125
+    },
+    {
+      "character": "林",
+      "code": "6797",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.0
+    },
+    {
+      "character": "穿",
+      "code": "7A7F",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.03125
+    },
+    {
+      "character": "莫",
+      "code": "83AB",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.0
+    },
+    {
+      "character": "行",
+      "code": "884C",
+      "generated_points": 64,
+      "ended_with_eos": true,
+      "outside_canvas_fraction": 0.0
+    }
+  ]
+}
