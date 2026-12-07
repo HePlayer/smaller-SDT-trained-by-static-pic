@@ -1,5 +1,8 @@
-# 轻量 SDT · 单样本手写汉字生成
+# smaller-SDT-trained-by-static-pic
 
+smaller SDT trained by static pic, support Chinese
+
+## 轻量 SDT · 单样本手写汉字生成
 本项目的目的是**缩小 SDT，同时让它支持使用静态图片训练和推理**。训练数据是同一汉字的印刷图与多位作者的手写图，推理输入是一张目标作者的手写参考和待生成汉字的印刷字形。静态墨迹能提供笔画形状与可见连写，但真实笔顺和抬笔时机只能推测。
 
 ## 从哪个版本开始
@@ -68,3 +71,5 @@ flowchart LR
 3. **按匹配置信度学习换笔与连写。** 给同一部件内的候选点提供上一笔终点、切向和已覆盖墨迹；对归属不明的伪标注保留多个候选。若获得在线轨迹，可用来核对静态编码得出的换笔时机。用新增的独立行草扫描作者同时验证可读性、连写与作者辨识，再决定全库训练。
 
 参考 Dai 等人的 CVPR 2023 论文。当前实现延续了 SDT 的核心解码顺序，并改变了网络宽度、输入条件和静态数据监督。[原论文](https://arxiv.org/abs/2303.14736) · [官方实现](https://github.com/dailenson/SDT)
+# smaller-SDT-trained-by-static-pic
+smaller SDT trained by static pic, support Chinese
